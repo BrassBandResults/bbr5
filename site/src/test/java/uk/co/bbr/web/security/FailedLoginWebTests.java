@@ -47,6 +47,7 @@ class FailedLoginWebTests implements LoginMixin {
         headers.add("Cookie", SecurityFilter.COOKIE_NAME + "=ThisIsInvalid");
         HttpEntity<Void> requestEntity = new HttpEntity<>(headers);
         HttpClientErrorException ex = assertThrows(HttpClientErrorException.class, () -> this.restTemplate.exchange("http://localhost:" + port + "/test/admin", HttpMethod.GET, requestEntity, String.class));
-        assertEquals("403 : \"Invalid user session - reload the page to logout\"", ex.getMessage());
+        assertEquals(403, ex.getStatusCode().value());
+        assertEquals("Invalid user session - reload the page to logout", ex.getResponseBodyAsString());
     }
 }
