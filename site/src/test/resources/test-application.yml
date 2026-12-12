@@ -1,4 +1,7 @@
 debug: true
+server:
+  tomcat:
+    max-part-count: 100
 logging:
   level:
     org:

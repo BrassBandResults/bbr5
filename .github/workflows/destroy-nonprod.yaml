@@ -1,19 +1,18 @@
 name: destroy
 
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to destroy'
+        required: true
+        type: number
 
 jobs:
-  authorize:
-    environment:
-      ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && 'external' || 'internal' }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: true
-
   destroy:
-    needs: [authorize]
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -40,7 +39,8 @@ jobs:
           ARM_CLIENT_ID: ${{ secrets.ARM_CLIENT_ID }}
           ARM_CLIENT_SECRET: ${{ secrets.ARM_CLIENT_SECRET }}
           ARM_ACCESS_KEY: ${{ secrets.ARM_ACCESS_KEY }}
-        run: cd terraform && terraform init -upgrade && terraform workspace select pr-${{ github.event.number }} || terraform workspace new pr-${{ github.event.number }}
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pr_number || github.event.number }}
+        run: cd terraform && terraform init -upgrade && terraform workspace select pr-${PR_NUMBER} || terraform workspace new pr-${PR_NUMBER}
       -
         name: Terraform Validate
         run: terraform validate
@@ -56,12 +56,13 @@ jobs:
           TF_VAR_smtp_hostname: ${{ secrets.TF_VAR_smtp_hostname }}
           TF_VAR_smtp_username: ${{ secrets.TF_VAR_smtp_username }}
           TF_VAR_smtp_password: ${{ secrets.TF_VAR_smtp_password }}
-          TF_VAR_docker_image_tag: pr-${{ github.event.number }}-${{ github.run_number }}
+          TF_VAR_docker_image_tag: pr-${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pr_number || github.event.number }}-${{ github.run_number }}
           TF_VAR_cloudflare_zone_id: ${{ secrets.TF_VAR_cloudflare_zone_id }}
           TF_VAR_stripe_public_buy_button: ${{ secrets.TF_VAR_stripe_TEST_public_buy_button }}
           TF_VAR_stripe_public_publishable_key: ${{ secrets.TF_VAR_stripe_TEST_public_publishable_key }}
-          TF_VAR_stripe_private_api_key: ${{ secrets.TF_VAR_stripe_TEST_private_api_key }}      
+          TF_VAR_stripe_private_api_key: ${{ secrets.TF_VAR_stripe_TEST_private_api_key }}
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pr_number || github.event.number }}
         run: |
           cd terraform && terraform destroy -auto-approve
           terraform workspace select default
-          terraform workspace delete pr-${{ github.event.number }}
+          terraform workspace delete pr-${PR_NUMBER}
