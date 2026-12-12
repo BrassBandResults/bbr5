@@ -1,77 +1,45 @@
 name: terraform-plan
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
- 
-jobs:
-  authorize:
-    environment:
-      ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository && 'external' || 'internal' }}
-    runs-on: ubuntu-latest
-    steps:
-      - run: true
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Pull request number to plan'
+        required: true
+        type: number
+      pr_head_sha:
+        description: 'PR head SHA (copy from the PR page)'
+        required: true
+        type: string
 
+jobs:
   terraform-plan:
-    needs: authorize
     runs-on: ubuntu-latest
     permissions:
       contents: read
 
     steps:
       -
-        name: Checkout base
+        name: Checkout
         uses: actions/checkout@v4
         with:
           persist-credentials: false
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pr_head_sha || '' }}
       -
-        name: Verify PR head has not changed
-        env: 
-          GH_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number }}
-          APPROVED_SHA: ${{ github.event.pull_request.head.sha }}
+        name: Reject workflow changes from external PRs
+        if: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) || github.event_name == 'workflow_dispatch' }}
+        env:
+          PR_NUMBER: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.pr_number || github.event.pull_request.number }}
           REPOSITORY: ${{ github.repository }}
         shell: bash
         run: |
           set -euo pipefail
-          CURRENT_SHA="$(
-            gh api "repos/${REPOSITORY}/pulls/${PR_NUMBER}" --jq '.head.sha'
+          FILES="$(
+            gh api "repos/${REPOSITORY}/pulls/${PR_NUMBER}/files" --jq '.[].filename'
           )"
-          
-          echo "Approved SHA: ${APPROVED_SHA}"
-          echo "Current SHA: ${CURRENT_SHA}"
-
-          if [[ "${APPROVED_SHA}" != "${CURRENT_SHA}" ]]; then
-            echo "::error:: PR head has changed since approval. Please re-approve the PR."
-            echo "::error:: Approved SHA: ${APPROVED_SHA}, but current SHA: ${CURRENT_SHA}"
-            exit 1
-          fi
-      -
-        name: Checkout exact approved PR head
-        env:
-          APPROVED_SHA: ${{ github.event.pull_request.head.sha }}
-        run: |
-          set -euo pipefail
-
-          git fetch origin "${APPROVED_SHA}"
-          git checkout --detach "${APPROVED_SHA}"
-
-          ACTUAL_SHA="$(git rev-parse HEAD)"
-
-          if [[ "${APPROVED_SHA}" != "${ACTUAL_SHA}" ]]; then
-            echo "::error:: Approved SHA: ${APPROVED_SHA}, but actual SHA: ${ACTUAL_SHA}"
-            exit 1
-          fi
-      - 
-        name: Reject workflow changes from external PRs
-        if: ${{ github.event.pull_request.head.repo.full_name != github.repository }}
-        env:
-          APPROVED_SHA: ${{ github.event.pull_request.head.sha }}
-        shell: bash
-        run: |
-          set -euo pipefail
-
-          if git diff --name-only "${{ github.event.pull_request.base.sha }}" "${APPROVED_SHA}" | grep -q '^\.github/workflows/'; then
+          if echo "${FILES}" | grep -q '^\.github/workflows/'; then
             echo "Error: External PR modifies workflow files. This is prohibited for security reasons."
             exit 1
           fi
@@ -85,6 +53,7 @@ jobs:
         run: cd terraform && terraform fmt -check
       -
         name: Terraform Init
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
         env:
           ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
           ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
@@ -97,6 +66,7 @@ jobs:
         run: terraform validate
       -
         name: Terraform Plan
+        if: ${{ github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository }}
         env:
           ARM_TENANT_ID: ${{ secrets.ARM_TENANT_ID }}
           ARM_SUBSCRIPTION_ID: ${{ secrets.ARM_SUBSCRIPTION_ID }}
