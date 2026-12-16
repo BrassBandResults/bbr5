@@ -64,6 +64,25 @@ public class EmailServiceImpl implements EmailService {
     }
 
     @Override
+    public void sendFeedbackAssignmentEmail(SiteUserDao user, String feedbackComment, String feedbackUrl, String assigner, String status) {
+        StringBuilder messageText = new StringBuilder();
+        messageText.append(this.messageSource.getMessage("email.hello", null, LocaleContextHolder.getLocale()));
+        messageText.append(" ");
+        messageText.append(user.getUsercode());
+        messageText.append("\n\n");
+        messageText.append(this.messageSource.getMessage("email.feedback-assigned.prompt", new Object[]{status, assigner}, LocaleContextHolder.getLocale()));
+        messageText.append("\n\n");
+        messageText.append(feedbackComment);
+        messageText.append("\n\n");
+        messageText.append(this.getSiteUrl()).append(feedbackUrl);
+        messageText.append("\n\n");
+        messageText.append(this.messageSource.getMessage("email.sign-off", null, LocaleContextHolder.getLocale()));
+
+        String subject = this.messageSource.getMessage("email.feedback-assigned.subject", null, LocaleContextHolder.getLocale());
+        this.sendEmail(EmailServiceImpl.EMAIL_FROM, user.getEmail(), subject, messageText.toString());
+    }
+
+    @Override
     public void sendResetPasswordEmail(SiteUserDao user) {
         StringBuilder messageText = new StringBuilder();
         messageText.append(this.messageSource.getMessage("email.hello", null, LocaleContextHolder.getLocale()));

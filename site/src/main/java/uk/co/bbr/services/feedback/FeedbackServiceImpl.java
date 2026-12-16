@@ -85,7 +85,22 @@ public class FeedbackServiceImpl implements FeedbackService {
         feedback.setUpdated(LocalDateTime.now());
         feedback.setUpdatedBy(currentUsercode);
 
-        return this.feedbackRepository.saveAndFlush(feedback);
+        FeedbackDao updatedFeedback = this.feedbackRepository.saveAndFlush(feedback);
+
+        if (feedback.getStatus() == FeedbackStatus.OWNER ||
+            feedback.getStatus() == FeedbackStatus.INCONCLUSIVE ||
+            feedback.getStatus() == FeedbackStatus.SPAM) {
+            Optional<SiteUserDao> tjsUser = this.userService.fetchUserByUsercode("tjs");
+            tjsUser.ifPresent(user -> this.emailService.sendFeedbackAssignmentEmail(
+                user,
+                updatedFeedback.getComment(),
+                updatedFeedback.getUrl(),
+                currentUsercode,
+                feedback.getStatus().getName()
+            ));
+        }
+
+        return updatedFeedback;
     }
 
     @Override
