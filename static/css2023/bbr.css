@@ -82,6 +82,15 @@ ul.list-lookup {
     gap: 0.25rem;
 }
 
+.relationship-middle-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
 .relationship-center-box {
     border: 2px solid #0d6efd;
     border-radius: 4px;

@@ -19,21 +19,18 @@
             <div class="relationship-line"></div>
         </div>
 
-        <div class="relationship-center-box">
-            <span th:replace="~{links/person-link.html :: personLink(${Person})}"></span>
+        <div class="relationship-middle-row">
+            <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
+                <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+            </div>
+            <div class="relationship-center-box">
+                <span th:replace="~{links/person-link.html :: personLink(${Person})}"></span>
+            </div>
         </div>
 
         <div class="relationship-line"></div>
-
-        <div class="relationship-section" th:if="${not #lists.isEmpty(SiblingRelationships)}">
-            <div class="relationship-row">
-                <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
-                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
-                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
-                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
-                </div>
-            </div>
-        </div>
 
         <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
 
