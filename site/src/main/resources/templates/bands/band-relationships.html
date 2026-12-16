@@ -29,6 +29,10 @@
     <h4 th:text="#{page.band-relationships.add-header}">New Relationship</h4>
     <form id="relationship-form" th:action="${'/bands/' + Band.slug + '/edit-relationships/add'}" method="POST">
         <span th:text="${Band.name}">Band Name</span>
+        <select name="Direction" id="direction-select" class="form-select">
+            <option value="forward" th:text="#{page.band-relationships.direction.forward}">Current band is the subject</option>
+            <option value="reverse" th:text="#{page.band-relationships.direction.reverse}">Other band is the subject</option>
+        </select>
         <select name="RelationshipTypeId" id="relationship-type-dropdown" class="form-select">
             <option th:each="relationshipType : ${RelationshipTypes}" th:value="${relationshipType.id}" th:text="#{${relationshipType.name}}"></option>
         </select><br/><br/>
