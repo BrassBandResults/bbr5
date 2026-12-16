@@ -50,6 +50,14 @@ public class PersonRelationshipDao extends AbstractDao {
         }
     }
 
+    public String reverseRelationshipName(PersonDao person) {
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.relationship.getReverseName();
+        } else {
+            return this.relationship.getName();
+        }
+    }
+
     public PersonDao otherPerson(PersonDao person) {
         if (this.leftPerson.getId().equals(person.getId())) {
             return this.rightPerson;
