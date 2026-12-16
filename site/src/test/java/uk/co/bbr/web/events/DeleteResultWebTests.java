@@ -6,12 +6,19 @@ import org.junit.jupiter.api.TestInstance;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.http.HttpEntity;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.web.csrf.CsrfToken;
 import org.springframework.security.web.csrf.CsrfTokenRepository;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.util.LinkedMultiValueMap;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestTemplate;
+import uk.co.bbr.web.security.filter.SecurityFilter;
 import uk.co.bbr.services.bands.BandService;
 import uk.co.bbr.services.bands.dao.BandDao;
 import uk.co.bbr.services.contests.ContestService;
@@ -23,6 +30,7 @@ import uk.co.bbr.services.events.dao.ContestResultDao;
 import uk.co.bbr.services.people.PersonService;
 import uk.co.bbr.services.people.dao.PersonDao;
 import uk.co.bbr.services.performances.PerformanceService;
+import uk.co.bbr.services.performances.dao.PerformanceDao;
 import uk.co.bbr.services.regions.RegionService;
 import uk.co.bbr.services.regions.dao.RegionDao;
 import uk.co.bbr.services.security.JwtService;
@@ -34,6 +42,7 @@ import uk.co.bbr.web.LoginMixin;
 import uk.co.bbr.web.security.support.TestUser;
 
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
@@ -95,6 +104,9 @@ class DeleteResultWebTests implements LoginMixin {
         this.performanceService.linkUserPerformance(user.get(), result2);
         this.performanceService.linkUserPerformance(user.get(), result3);
 
+        this.securityService.createUser(TestUser.TEST_ADMIN.getUsername(), TestUser.TEST_ADMIN.getPassword(), TestUser.TEST_ADMIN.getEmail());
+        this.securityService.makeUserAdmin(TestUser.TEST_ADMIN.getUsername());
+
         logoutTestUser();
     }
 
@@ -130,5 +142,63 @@ class DeleteResultWebTests implements LoginMixin {
 
         Optional<ContestResultDao> resultAfterDelete = this.contestResultService.fetchById(2L);
         assertFalse(resultAfterDelete.isEmpty());
+    }
+
+    @Test
+    void testDeleteButtonVisibleToAdminOnBlockedPage() {
+        loginTestUserByWeb(TestUser.TEST_ADMIN, this.restTemplate, this.csrfTokenRepository, this.port);
+
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/2010-03-01/result/2/delete", String.class);
+        assertNotNull(response);
+        assertTrue(response.contains("This result has linked performances and cannot be deleted."));
+        assertTrue(response.contains("page.delete-result-blocked.delete-performance"));
+    }
+
+    @Test
+    void testDeleteButtonNotVisibleToNonAdminOnBlockedPage() {
+        loginTestUserByWeb(TestUser.TEST_MEMBER, this.restTemplate, this.csrfTokenRepository, this.port);
+
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/2010-03-01/result/2/delete", String.class);
+        assertNotNull(response);
+        assertTrue(response.contains("This result has linked performances and cannot be deleted."));
+        assertFalse(response.contains("page.delete-result-blocked.delete-performance"));
+    }
+
+    @Test
+    void testAdminCanDeletePerformanceFromBlockedPage() throws AuthenticationFailedException {
+        loginTestUserByWeb(TestUser.TEST_ADMIN, this.restTemplate, this.csrfTokenRepository, this.port);
+        loginTestUser(this.securityService, this.jwtService, TestUser.TEST_ADMIN);
+
+        List<PerformanceDao> performances = this.performanceService.fetchPerformancesForResult(
+                this.contestResultService.fetchById(2L).get());
+        assertEquals(1, performances.size());
+        Long performanceId = performances.get(0).getId();
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        CsrfToken csrfToken = this.csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken.getHeaderName(), csrfToken.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken.getToken());
+
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("_csrf", csrfToken.getToken());
+
+        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
+
+        ResponseEntity<String> response = this.restTemplate.postForEntity(
+                "http://localhost:" + this.port + "/contests/yorkshire-area/2010-03-01/result/2/delete/performance/" + performanceId,
+                request, String.class);
+
+        // POST redirect returns 303 See Other (RestTemplate doesn't follow POST redirects)
+        assertEquals(HttpStatus.SEE_OTHER, response.getStatusCode());
+
+        // Verify the performance was hard-deleted
+        Optional<PerformanceDao> deletedPerformance = this.performanceService.fetchById(performanceId);
+        assertTrue(deletedPerformance.isEmpty());
+
+        // Result should now be deletable (no performances remaining)
+        Optional<ContestResultDao> resultAfter = this.contestResultService.fetchById(2L);
+        assertFalse(resultAfter.isEmpty());
     }
 }
