@@ -160,6 +160,11 @@ public class PerformanceServiceImpl implements PerformanceService, SlugTools {
     }
 
     @Override
+    public Optional<PerformanceDao> fetchById(Long performanceId) {
+        return this.performanceRepository.findById(performanceId);
+    }
+
+    @Override
     public void update(PerformanceDao performance) {
         performance.setUpdated(LocalDateTime.now());
         performance.setUpdatedBy(this.securityService.getCurrentUsername());
@@ -171,5 +176,10 @@ public class PerformanceServiceImpl implements PerformanceService, SlugTools {
     public void delete(PerformanceDao performance) {
         performance.setStatus(PerformanceStatus.DECLINED);
         this.update(performance);
+    }
+
+    @Override
+    public void deletePermanently(PerformanceDao performance) {
+        this.performanceRepository.delete(performance);
     }
 }

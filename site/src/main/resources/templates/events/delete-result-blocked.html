@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org">
+<html lang="en" layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <title th:text="@{#{page.delete-result-blocked.title} + ' - Brass Band Results'}">Edit Result - Brass Band Results</title>
 </head>
@@ -11,6 +11,9 @@
     <ul>
         <li th:each="performance : ${Performances}">
             <span th:text="#{page.delete-result-blocked.hidden-username}"></span>
+            <form th:action="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/result/' + Result.id + '/delete/performance/' + performance.id}" method="post" class="d-inline" sec:authorize="hasRole('BBR_ADMIN')">
+                <button type="submit" class="btn btn-sm btn-outline-danger ms-1" th:text="#{page.delete-result-blocked.delete-performance}" onclick="return confirm('${{page.delete-result-blocked.delete-performance-confirm}}');">Delete</button>
+            </form>
         </li>
     </ul>
 

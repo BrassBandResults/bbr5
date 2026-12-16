@@ -34,7 +34,11 @@ public interface PerformanceService {
 
     Optional<PerformanceDao> fetchPerformance(SiteUserDao currentUser, Long performanceId);
 
+    Optional<PerformanceDao> fetchById(Long performanceId);
+
     void update(PerformanceDao performance);
 
     void delete(PerformanceDao performance);
+
+    void deletePermanently(PerformanceDao performance);
 }
