@@ -29,13 +29,13 @@
     <h4 th:text="#{page.band-relationships.add-header}">New Relationship</h4>
     <form id="relationship-form" th:action="${'/bands/' + Band.slug + '/edit-relationships/add'}" method="POST">
         <span th:text="${Band.name}">Band Name</span>
-        <select name="Direction" id="direction-select" class="form-select">
-            <option value="forward" th:text="#{page.band-relationships.direction.forward}">Current band is the subject</option>
-            <option value="reverse" th:text="#{page.band-relationships.direction.reverse}">Other band is the subject</option>
-        </select>
         <select name="RelationshipTypeId" id="relationship-type-dropdown" class="form-select">
             <option th:each="relationshipType : ${RelationshipTypes}" th:value="${relationshipType.id}" th:text="#{${relationshipType.name}}"></option>
         </select><br/><br/>
+        <div class="form-check">
+            <input type="checkbox" name="Direction" value="reverse" id="reverse-direction" class="form-check-input"/>
+            <label class="form-check-label" for="reverse-direction" th:text="#{page.band-relationships.direction.reverse-checkbox}">Reverse direction, make this band the left hand side of the relationship</label>
+        </div>
         <input id="right-band" th:placeholder="#{page.band-relationships.add-band-placeholder}" autocomplete="off" class="form-control" type="text" maxlength="100" onkeyup="lookupMandatory('right-band', 'band');"/>
         <br/>
         <input type="hidden" id="right-band-slug" name="RightBandSlug"/>
