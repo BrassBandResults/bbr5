@@ -9,11 +9,10 @@
 
     <div class="relationship-diagram">
         <div class="relationship-section" th:if="${not #lists.isEmpty(ParentRelationships)}">
-            <h5 th:text="#{page.relationships.section.parent}">Parent Relationships</h5>
             <div class="relationship-row">
                 <div class="relationship-box" th:each="relationship : ${ParentRelationships}">
+                    <span class="relationship-type" th:text="#{${relationship.reverseRelationshipName(Band)}}"></span>
                     <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)}, true, true)}">Band Name</span>
-                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Band)}}"></span>
                     <span th:replace="~{buttons/relationships.html :: deleteBandRelationship(${Band}, ${relationship})}">delete</span>
                 </div>
             </div>
@@ -40,11 +39,10 @@
         <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
 
         <div class="relationship-section" th:if="${not #lists.isEmpty(ChildRelationships)}">
-            <h5 th:text="#{page.relationships.section.child}">Child Relationships</h5>
             <div class="relationship-row">
                 <div class="relationship-box" th:each="relationship : ${ChildRelationships}">
-                    <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)}, true, true)}">Band Name</span>
                     <span class="relationship-type" th:text="#{${relationship.relationshipName(Band)}}"></span>
+                    <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)}, true, true)}">Band Name</span>
                     <span th:replace="~{buttons/relationships.html :: deleteBandRelationship(${Band}, ${relationship})}">delete</span>
                 </div>
             </div>

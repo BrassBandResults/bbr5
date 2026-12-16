@@ -70,6 +70,14 @@ public class BandRelationshipDao extends AbstractDao {
         }
     }
 
+    public String reverseRelationshipName(BandDao band) {
+        if (this.leftBand.getId().equals(band.getId())) {
+            return this.relationship.getReverseName();
+        } else {
+            return this.relationship.getName();
+        }
+    }
+
     public BandDao otherBand(BandDao band) {
         if (this.leftBand.getId().equals(band.getId())) {
             return this.rightBand;
