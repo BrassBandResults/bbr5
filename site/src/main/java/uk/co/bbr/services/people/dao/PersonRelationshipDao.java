@@ -25,6 +25,7 @@ public class PersonRelationshipDao extends AbstractDao {
     private PersonDao leftPerson;
 
     @Column(name="left_person_name")
+    @Setter
     private String leftPersonName;
 
     @ManyToOne(fetch=FetchType.EAGER, optional=false)
@@ -38,6 +39,7 @@ public class PersonRelationshipDao extends AbstractDao {
     private PersonDao rightPerson;
 
     @Column(name="right_person_name")
+    @Setter
     private String rightPersonName;
 
     public String relationshipName(PersonDao person) {
@@ -54,6 +56,28 @@ public class PersonRelationshipDao extends AbstractDao {
         } else {
             return this.leftPerson;
         }
+    }
+
+    public String otherPersonName(PersonDao person) {
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.rightPersonName;
+        } else {
+            return this.leftPersonName;
+        }
+    }
+
+    public void setLeftPersonName(String value) {
+        if (value != null) {
+            value = value.strip();
+        }
+        this.leftPersonName = value;
+    }
+
+    public void setRightPersonName(String value) {
+        if (value != null) {
+            value = value.strip();
+        }
+        this.rightPersonName = value;
     }
 
 }

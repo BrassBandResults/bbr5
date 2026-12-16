@@ -1,6 +1,7 @@
 package uk.co.bbr.services.people;
 
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 
 import uk.co.bbr.services.framework.ValidationException;
@@ -51,6 +52,18 @@ public class PersonRelationshipServiceImpl implements PersonRelationshipService,
     }
 
     private PersonRelationshipDao saveRelationship(PersonRelationshipDao relationship){
+        if (relationship.getLeftPerson() != null) {
+            if (StringUtils.isBlank(relationship.getLeftPersonName())) {
+                relationship.setLeftPersonName(relationship.getLeftPerson().getName());
+            }
+        }
+
+        if (relationship.getRightPerson() != null) {
+            if (StringUtils.isBlank(relationship.getRightPersonName())) {
+                relationship.setRightPersonName(relationship.getRightPerson().getName());
+            }
+        }
+
         return this.personRelationshipRepository.saveAndFlush(relationship);
     }
 

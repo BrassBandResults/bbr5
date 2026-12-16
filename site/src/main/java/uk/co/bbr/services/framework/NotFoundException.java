@@ -77,6 +77,10 @@ public class NotFoundException extends RuntimeException {
         return new NotFoundException("Band Relationship type with id " + relationshipTypeId + " not found");
     }
 
+    public static NotFoundException personRelationshipNotFoundById(Long relationshipId) {
+        return new NotFoundException("Person Relationship with id " + relationshipId + " not found");
+    }
+
     public static NotFoundException personRelationshipTypeNotFoundById(String relationshipTypeId) {
         return new NotFoundException("Person Relationship type with id " + relationshipTypeId + " not found");
     }

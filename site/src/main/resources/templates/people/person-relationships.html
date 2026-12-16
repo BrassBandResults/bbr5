@@ -32,6 +32,10 @@
         <select name="RelationshipTypeId" id="relationship-type-dropdown" class="form-select">
             <option th:each="relationshipType : ${RelationshipTypes}" th:value="${relationshipType.id}" th:text="#{${relationshipType.name}}"></option>
         </select><br/><br/>
+        <div class="form-check">
+            <input type="checkbox" name="Direction" value="reverse" id="reverse-direction" class="form-check-input"/>
+            <label class="form-check-label" for="reverse-direction" th:text="#{page.person-relationships.direction.reverse-checkbox}">Reverse direction, make this person the left hand side of the relationship</label>
+        </div>
         <input id="right-person" th:placeholder="#{page.person-relationships.add-person-placeholder}" autocomplete="off" class="form-control" type="text" maxlength="100" onkeyup="lookupMandatory('right-person', 'person');"/>
         <br/>
         <input type="hidden" id="right-person-slug" name="RightPersonSlug"/>
