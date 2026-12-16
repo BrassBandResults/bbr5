@@ -393,5 +393,68 @@ class BandRelationshipsWebTests implements LoginMixin {
         assertEquals("Wallace Arnold Rothwell Band", newRelationship.getRightBandName());
         assertEquals("relationship.band.is-parent-of", newRelationship.getRelationship().getName());
     }
+
+    @Test
+    void testSplitFromRelationshipTypeExists() {
+        // arrange & act
+        List<BandRelationshipTypeDao> allTypes = this.bandRelationshipService.listTypes();
+
+        // assert - find the Split From type
+        Optional<BandRelationshipTypeDao> splitFromType = allTypes.stream()
+                .filter(t -> "relationship.band.split-from".equals(t.getName()))
+                .findFirst();
+
+        assertTrue(splitFromType.isPresent(), "Split From relationship type should exist");
+        assertEquals("relationship.band.split-into", splitFromType.get().getReverseName());
+    }
+
+    @Test
+    void testCreateRelationshipWithSplitFromTypeWorksSuccessfully() {
+        // arrange
+        Optional<BandDao> rothwellBand = this.bandService.fetchBySlug("rothwell-temperance-band");
+        Optional<BandDao> wallaceBand = this.bandService.fetchBySlug("wallace-arnold-rothwell-band");
+
+        List<BandRelationshipDao> rothwellRelationshipsBefore = this.bandRelationshipService.fetchRelationshipsForBand(rothwellBand.get());
+        int rothwellCountBefore = rothwellRelationshipsBefore.size();
+
+        BandRelationshipTypeDao splitFromType = this.bandRelationshipService.listTypes().stream()
+                .filter(t -> "relationship.band.split-from".equals(t.getName()))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("Split From relationship type not found"));
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        CsrfToken csrfToken = csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken.getHeaderName(), csrfToken.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken.getToken());
+
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("RightBandSlug", wallaceBand.get().getSlug());
+        map.add("RelationshipTypeId", String.valueOf(splitFromType.getId()));
+        map.add("Direction", "forward");
+        map.add("_csrf", csrfToken.getToken());
+        map.add("_csrf_header", SecurityFilter.CSRF_HEADER_NAME);
+
+        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
+
+        // act
+        ResponseEntity<String> response = this.restTemplate.postForEntity("http://localhost:" + port + "/bands/rothwell-temperance-band/edit-relationships/add", request, String.class);
+
+        // assert
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+
+        List<BandRelationshipDao> rothwellRelationshipsAfter = this.bandRelationshipService.fetchRelationshipsForBand(rothwellBand.get());
+        assertEquals(rothwellCountBefore + 1, rothwellRelationshipsAfter.size());
+
+        BandRelationshipDao newRelationship = rothwellRelationshipsAfter.stream()
+                .filter(r -> r.getLeftBand().getSlug().equals("rothwell-temperance-band"))
+                .filter(r -> r.getRightBand().getSlug().equals("wallace-arnold-rothwell-band"))
+                .filter(r -> "relationship.band.split-from".equals(r.getRelationship().getName()))
+                .findFirst()
+                .orElse(null);
+        assertNotNull(newRelationship);
+        assertEquals("relationship.band.split-from", newRelationship.getRelationship().getName());
+    }
 }
 
