@@ -66,6 +66,10 @@ public class PersonRelationshipDao extends AbstractDao {
         }
     }
 
+    public String getCategory(PersonDao person) {
+        return this.relationship.getCategory();
+    }
+
     public void setLeftPersonName(String value) {
         if (value != null) {
             value = value.strip();

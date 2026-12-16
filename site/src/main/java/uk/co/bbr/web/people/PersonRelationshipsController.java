@@ -44,6 +44,9 @@ public class PersonRelationshipsController {
 
         model.addAttribute("Person", person.get());
         model.addAttribute("PersonRelationships", relationships);
+        model.addAttribute("ParentRelationships", this.personRelationshipService.fetchParentRelationshipsForPerson(person.get()));
+        model.addAttribute("SiblingRelationships", this.personRelationshipService.fetchSiblingRelationshipsForPerson(person.get()));
+        model.addAttribute("ChildRelationships", this.personRelationshipService.fetchChildRelationshipsForPerson(person.get()));
         model.addAttribute("RelationshipTypes", relationshipTypes);
         return "people/person-relationships";
     }

@@ -68,8 +68,29 @@ public class PersonRelationshipServiceImpl implements PersonRelationshipService,
     }
 
     @Override
-    public List<PersonRelationshipDao> fetchRelationshipsForPerson(PersonDao band) {
-        return this.personRelationshipRepository.findForPerson(band.getId());
+    public List<PersonRelationshipDao> fetchRelationshipsForPerson(PersonDao person) {
+        return this.personRelationshipRepository.findForPerson(person.getId());
+    }
+
+    @Override
+    public List<PersonRelationshipDao> fetchParentRelationshipsForPerson(PersonDao person) {
+        return this.fetchRelationshipsForPerson(person).stream()
+                .filter(r -> "above".equals(r.getCategory(person)))
+                .toList();
+    }
+
+    @Override
+    public List<PersonRelationshipDao> fetchSiblingRelationshipsForPerson(PersonDao person) {
+        return this.fetchRelationshipsForPerson(person).stream()
+                .filter(r -> "same".equals(r.getCategory(person)))
+                .toList();
+    }
+
+    @Override
+    public List<PersonRelationshipDao> fetchChildRelationshipsForPerson(PersonDao person) {
+        return this.fetchRelationshipsForPerson(person).stream()
+                .filter(r -> "below".equals(r.getCategory(person)))
+                .toList();
     }
 
     @Override

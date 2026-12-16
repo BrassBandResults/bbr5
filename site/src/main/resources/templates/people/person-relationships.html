@@ -7,22 +7,49 @@
 <div layout:fragment="content">
     <h2><span th:replace="~{links/person-link.html :: personLink(${Person})}"></span> <span th:text="#{page.person-relationships.page-header}" th:remove="tag">Relationships</span></h2>
 
-    <table class="table table-hover sortable">
-        <tbody>
-        <tr th:each="relationship : ${PersonRelationships}">
-            <td>
-                <span th:if="${Person.slug == relationship.leftPerson.slug}" th:text="${Person.name}">Person Name</span>
-                <span th:if="${Person.slug != relationship.leftPerson.slug}"><span th:replace="~{links/person-link.html :: personLink(${relationship.leftPerson})}">Person Name</span></span>
-            </td>
-            <td th:text="#{${relationship.relationship.name}}"></td>
-            <td>
-                <span th:if="${Person.slug == relationship.rightPerson.slug}" th:text="${Person.name}">Person Name</span>
-                <span th:if="${Person.slug != relationship.rightPerson.slug}"><span th:replace="~{links/person-link.html :: personLink(${relationship.rightPerson})}">Person Name</span></span>
-            </td>
-            <td><span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span></td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="relationship-diagram">
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ParentRelationships)}">
+            <h5 th:text="#{page.relationships.section.parent}">Parent Relationships</h5>
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ParentRelationships}">
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+                </div>
+            </div>
+            <div class="relationship-line"></div>
+        </div>
+
+        <div class="relationship-center-box">
+            <span th:replace="~{links/person-link.html :: personLink(${Person})}"></span>
+        </div>
+
+        <div class="relationship-line"></div>
+
+        <div class="relationship-section" th:if="${not #lists.isEmpty(SiblingRelationships)}">
+            <h5 th:text="#{page.relationships.section.sibling}">Sibling Relationships</h5>
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
+
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ChildRelationships)}">
+            <h5 th:text="#{page.relationships.section.child}">Child Relationships</h5>
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ChildRelationships}">
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <br/>
     <br/>

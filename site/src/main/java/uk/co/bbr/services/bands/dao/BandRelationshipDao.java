@@ -85,4 +85,8 @@ public class BandRelationshipDao extends AbstractDao {
             return this.leftBandName;
         }
     }
+
+    public String getCategory(BandDao band) {
+        return this.relationship.getCategory();
+    }
 }
