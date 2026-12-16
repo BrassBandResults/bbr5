@@ -54,7 +54,7 @@ function _lookup(inputId, entity, invalidClass) {
             searchList.id = 'list-' + inputId;
             searchList.className="list-lookup";
             searchList.innerHTML = "<li>loading...</li>";
-            inputElement.parentElement.append(searchList);
+            inputElement.insertAdjacentElement('afterend', searchList);
         }
 
         if (inputValue.length == 3) {
