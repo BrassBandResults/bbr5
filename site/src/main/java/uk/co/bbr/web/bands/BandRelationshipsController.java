@@ -68,20 +68,19 @@ public class BandRelationshipsController {
     @PostMapping("/bands/{bandSlug:[\\-_a-z\\d]{2,}}/edit-relationships/add")
     public String bandRelationshipsCreate(@PathVariable("bandSlug") String bandSlug, @RequestParam("RightBandSlug") String rightBandSlug,
                                                                                      @RequestParam(name="RightBandName",required=false) String rightBandName,
-                                                                                     @RequestParam("RelationshipTypeId") String relationshipTypeId) {
-        Optional<BandDao> leftBand = this.bandService.fetchBySlug(bandSlug);
-        if (leftBand.isEmpty()) {
+                                                                                     @RequestParam("RelationshipTypeId") String relationshipTypeId,
+                                                                                     @RequestParam(name="Direction",required=false) String direction) {
+        Optional<BandDao> currentBand = this.bandService.fetchBySlug(bandSlug);
+        if (currentBand.isEmpty()) {
             throw NotFoundException.bandNotFoundBySlug(bandSlug);
         }
 
-        Optional<BandDao> rightBand = this.bandService.fetchBySlug(rightBandSlug);
-        if (rightBand.isEmpty()) {
-            throw NotFoundException.bandNotFoundBySlug(bandSlug);
+        Optional<BandDao> otherBand = this.bandService.fetchBySlug(rightBandSlug);
+        if (otherBand.isEmpty()) {
+            throw NotFoundException.bandNotFoundBySlug(rightBandSlug);
         }
 
-        if (rightBandName == null || rightBandName.strip().length() == 0) {
-            rightBandName = rightBand.get().getName();
-        }
+        String otherBandName = (rightBandName == null || rightBandName.strip().length() == 0) ? otherBand.get().getName() : rightBandName.strip();
 
         Optional<BandRelationshipTypeDao> relationshipType = this.bandRelationshipService.fetchTypeById(Long.parseLong(relationshipTypeId));
         if (relationshipType.isEmpty()) {
@@ -89,11 +88,19 @@ public class BandRelationshipsController {
         }
 
         BandRelationshipDao newRelationship = new BandRelationshipDao();
-        newRelationship.setLeftBand(leftBand.get());
-        newRelationship.setLeftBandName(leftBand.get().getName());
         newRelationship.setRelationship(relationshipType.get());
-        newRelationship.setRightBand(rightBand.get());
-        newRelationship.setRightBandName(rightBandName);
+
+        if ("reverse".equalsIgnoreCase(direction)) {
+            newRelationship.setLeftBand(otherBand.get());
+            newRelationship.setLeftBandName(otherBandName);
+            newRelationship.setRightBand(currentBand.get());
+            newRelationship.setRightBandName(currentBand.get().getName());
+        } else {
+            newRelationship.setLeftBand(currentBand.get());
+            newRelationship.setLeftBandName(currentBand.get().getName());
+            newRelationship.setRightBand(otherBand.get());
+            newRelationship.setRightBandName(otherBandName);
+        }
 
         this.bandRelationshipService.createRelationship(newRelationship);
 

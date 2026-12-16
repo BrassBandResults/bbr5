@@ -7,5 +7,7 @@ public interface EmailService {
 
     void sendFeedbackEmail(SiteUserDao user, String feedbackComment, String feedbackOffset, String submitter);
 
+    void sendFeedbackAssignmentEmail(SiteUserDao user, String feedbackComment, String feedbackUrl, String assigner, String status);
+
     void sendResetPasswordEmail(SiteUserDao siteUserDao);
 }
