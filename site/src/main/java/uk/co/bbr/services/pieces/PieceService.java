@@ -8,6 +8,7 @@ import uk.co.bbr.services.pieces.dao.PieceDao;
 import uk.co.bbr.services.pieces.dao.PieceHistoryDao;
 import uk.co.bbr.services.pieces.dto.BestOwnChoiceDto;
 import uk.co.bbr.services.pieces.dto.PieceListDto;
+import uk.co.bbr.services.pieces.sql.dto.PieceUsageRankingSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.PiecesPerSectionSqlDto;
 import uk.co.bbr.services.pieces.types.PieceCategory;
 import uk.co.bbr.services.sections.dao.SectionDao;
@@ -42,6 +43,8 @@ public interface PieceService {
     List<BestOwnChoiceDto> fetchMostSuccessfulOwnChoice();
 
     List<PiecesPerSectionSqlDto> fetchPiecesForSection(SectionDao section);
+
+    List<PieceUsageRankingSqlDto> fetchPieceUsageRanking(Integer yearFrom, Integer yearTo, String regionSlug, String sectionSlug, String contestGroupSlug, String contestSlug, String pieceType);
 
     void delete(PieceDao piece);
 

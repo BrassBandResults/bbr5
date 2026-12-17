@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <title th:text="@{#{page.piece-usage.title} + ' - Brass Band Results'}">Test Piece Usage - Brass Band Results</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{page.piece-usage.page-header}">Test Piece Usage</h2>
+    <p th:text="#{page.piece-usage.description}">This page shows pieces ranked by the total number of times they have been performed in competitions. Each individual band performance is counted separately.</p>
+
+    <form method="get" action="/pieces/USAGE" class="form-row mb-4">
+        <div class="form-group col-md-2">
+            <label for="yearFrom" th:text="#{page.piece-usage.filter.year-from}">From Year</label>
+            <input type="number" class="form-control" id="yearFrom" name="yearFrom" th:value="${YearFrom}">
+        </div>
+        <div class="form-group col-md-2">
+            <label for="yearTo" th:text="#{page.piece-usage.filter.year-to}">To Year</label>
+            <input type="number" class="form-control" id="yearTo" name="yearTo" th:value="${YearTo}">
+        </div>
+        <div class="form-group col-md-2">
+            <label for="region" th:text="#{page.piece-usage.filter.region}">Region</label>
+            <select class="form-control" id="region" name="region">
+                <option value="" th:text="#{page.piece-usage.filter.all-regions}">All Regions</option>
+                <option th:each="region : ${Regions}" th:value="${region.slug}" th:text="${region.name}" th:selected="${region.slug == RegionSlug}"></option>
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label for="section" th:text="#{page.piece-usage.filter.section}">Section</label>
+            <select class="form-control" id="section" name="section">
+                <option value="" th:text="#{page.piece-usage.filter.all-sections}">All Sections</option>
+                <option th:each="section : ${Sections}" th:value="${section.slug}" th:text="${section.name}" th:selected="${section.slug == SectionSlug}"></option>
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label for="group" th:text="#{page.piece-usage.filter.series}">Series</label>
+            <select class="form-control" id="group" name="group">
+                <option value="" th:text="#{page.piece-usage.filter.all-series}">All Series</option>
+                <option th:each="group : ${ContestGroups}" th:value="${group.slug}" th:text="${group.name}" th:selected="${group.slug == ContestGroupSlug}"></option>
+            </select>
+        </div>
+        <div class="form-group col-md-2">
+            <label for="pieceType" th:text="#{page.piece-usage.filter.piece-type}">Piece Type</label>
+            <select class="form-control" id="pieceType" name="pieceType">
+                <option value="BOTH" th:text="#{page.piece-usage.filter.both}" th:selected="${PieceType == 'BOTH'}">Both</option>
+                <option value="SET_TEST" th:text="#{page.piece-usage.filter.set-test}" th:selected="${PieceType == 'SET_TEST'}">Set Test</option>
+                <option value="OWN_CHOICE" th:text="#{page.piece-usage.filter.own-choice}" th:selected="${PieceType == 'OWN_CHOICE'}">Own Choice</option>
+            </select>
+        </div>
+        <div class="form-group col-md-1 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary btn-block" th:text="#{page.piece-usage.filter.apply}">Apply</button>
+        </div>
+    </form>
+
+    <table class="table table-hover sortable">
+        <thead>
+        <tr>
+            <th th:text="#{page.column-header.name}">Piece</th>
+            <th th:text="#{page.column-header.composer}">Composer</th>
+            <th th:text="#{page.column-header.year}">Year</th>
+            <th th:text="#{page.piece-usage.column.set-test}">Set Test</th>
+            <th th:text="#{page.piece-usage.column.own-choice}">Own Choice</th>
+            <th th:text="#{page.piece-usage.column.total}">Total</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="piece : ${PieceRankings}">
+            <td class="bbr-piece" nowrap><span th:replace="~{links/piece-link.html :: pieceLink(${piece.piece})}">Piece Title</span></td>
+            <td class="composer person"><span th:replace="~{links/person-link.html :: personLinkWithUnknown(${piece.piece.composer})}"></span></td>
+            <td th:text="${piece.piece.year}"></td>
+            <td th:text="${piece.setTestCount}"></td>
+            <td th:text="${piece.ownChoiceCount}"></td>
+            <td th:text="${piece.totalCount}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(PieceRankings)}" th:text="#{page.piece-usage.no-results}">No pieces found matching the selected filters.</p>
+</div>
+</body>
+</html>

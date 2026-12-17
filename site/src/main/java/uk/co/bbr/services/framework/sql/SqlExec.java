@@ -57,4 +57,29 @@ public class SqlExec {
     public static <T extends AbstractSqlDto> List<T> execute(EntityManager entityManager, String sql, Class<T> clazz) {
         return execute(entityManager, sql, null, null, null, null, clazz);
     }
+
+    public static <T extends AbstractSqlDto> List<T> execute(EntityManager entityManager, String sql, Object[] params, Class<T> clazz) {
+        List<T> returnData = new ArrayList<>();
+        try {
+            Query query = entityManager.createNativeQuery(sql);
+            for (int i = 0; i < params.length; i++) {
+                if (params[i] != null) {
+                    query.setParameter(i + 1, params[i]);
+                }
+            }
+            List<Object[]> queryResults = query.getResultList();
+
+            for (Object[] columnList : queryResults) {
+                Constructor<T> ctor = clazz.getConstructor(Object[].class);
+                Object[] constructorParams = new Object[1];
+                constructorParams[0] = columnList;
+                T eachReturnObject = ctor.newInstance(constructorParams);
+                returnData.add(eachReturnObject);
+            }
+
+            return returnData;
+        } catch (Exception e) {
+            throw new RuntimeException("SQL Failure, " + e.getMessage(), e);
+        }
+    }
 }

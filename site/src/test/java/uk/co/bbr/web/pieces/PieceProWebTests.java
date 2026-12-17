@@ -171,6 +171,16 @@ class PieceProWebTests implements LoginMixin {
         assertEquals(HttpStatus.NOT_FOUND, ex.getStatusCode());
     }
 
+    @Test
+    void testPieceUsagePageReturnsSuccessfully() {
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/pieces/USAGE", String.class);
+        assertNotNull(response);
+
+        assertFalse(response.contains("Page not found"));
+        assertFalse(response.contains("<h2>Sign In</h2>"));
+        assertTrue(response.contains("Test Piece Usage"));
+    }
+
 }
 
 
