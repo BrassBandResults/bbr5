@@ -64,15 +64,38 @@
             </td>
         </tr>
     </table>
-    <span th:if="${BandRelationships.size() > 0}">
-        <b th:text="#{page.field-prompt.relationships}">Relationships:</b>
-        <ul>
-            <li th:each="relationship : ${BandRelationships}">
-                <span th:text="#{${relationship.relationshipName(Band)}}">relationship</span>
+    <div th:if="${BandRelationships.size() > 0}" class="relationship-diagram">
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ParentRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ParentRelationships}">
+                    <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)},true,true)}">Band Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.reverseRelationshipName(Band)}}"></span>
+                </div>
+            </div>
+            <div class="relationship-line"></div>
+        </div>
+
+        <div class="relationship-middle-row">
+            <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
                 <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)},true,true)}">Band Name</span>
-            </li>
-        </ul>
-    </span>
+                <span class="relationship-type" th:text="#{${relationship.relationshipName(Band)}}"></span>
+            </div>
+            <div class="relationship-center-box">
+                <span th:replace="~{links/band-link.html :: bandLink(${Band},true,true)}"></span>
+            </div>
+        </div>
+
+        <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
+
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ChildRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ChildRelationships}">
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Band)}}"></span>
+                    <span th:replace="~{links/band-link.html :: bandLink(${relationship.otherBand(Band)},true,true)}">Band Name</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <br/>
     <div style="white-space: pre-line" th:utext="${Notes}">Notes</div>

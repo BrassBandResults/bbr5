@@ -86,7 +86,6 @@ public class PersonController {
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
         int userAdjudicationsCount = this.personService.fetchUserAdjudicationsCount(currentUser, person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         model.addAttribute("Person", person.get());
         model.addAttribute("PersonProfile", profile);
@@ -99,7 +98,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getNonWhitWinsCount());
         model.addAttribute("TopSixCount", personConductingResults.getNonWhitTopSixCount());
@@ -122,7 +121,6 @@ public class PersonController {
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
         int userAdjudicationsCount = this.personService.fetchUserAdjudicationsCount(currentUser, person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         if (personConductingResults.getBandAllResults().isEmpty() && adjudicationsCount > 0) {
             return "redirect:/people/{personSlug}/adjudicator";
@@ -152,7 +150,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getNonWhitWinsCount());
         model.addAttribute("TopSixCount", personConductingResults.getNonWhitTopSixCount());
@@ -175,7 +173,6 @@ public class PersonController {
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
         int userAdjudicationsCount = this.personService.fetchUserAdjudicationsCount(currentUser, person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -193,7 +190,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getWhitWinsCount());
         model.addAttribute("TopSixCount", personConductingResults.getWhitTopSixCount());
@@ -217,7 +214,6 @@ public class PersonController {
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
         int userAdjudicationsCount = this.personService.fetchUserAdjudicationsCount(currentUser, person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -233,7 +229,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("Pieces", personPieces);
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
 
@@ -255,7 +251,6 @@ public class PersonController {
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
         int userAdjudicationsCount = this.personService.fetchUserAdjudicationsCount(currentUser, person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -271,7 +266,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("Adjudications", adjudications);
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
 
@@ -293,7 +288,6 @@ public class PersonController {
         int adjudicationsCount = this.personService.fetchAdjudicationCount(person.get());
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -309,7 +303,7 @@ public class PersonController {
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("UserAdjudicationsCount", userAdjudications.size());
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("UserAdjudications", userAdjudications);
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
 
@@ -333,7 +327,6 @@ public class PersonController {
         int adjudicationsCount = this.personService.fetchAdjudicationCount(person.get());
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -350,7 +343,7 @@ public class PersonController {
         model.addAttribute("WhitCount", personConductingResults.getBandWhitResults().size());
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("FilteredTo", contest.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getNonWhitWinsCount());
@@ -377,7 +370,6 @@ public class PersonController {
         int adjudicationsCount = this.personService.fetchAdjudicationCount(person.get());
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -394,7 +386,7 @@ public class PersonController {
         model.addAttribute("WhitCount", personConductingResults.getBandWhitResults().size());
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("FilteredTo", group.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getNonWhitWinsCount());
@@ -421,7 +413,6 @@ public class PersonController {
         int adjudicationsCount = this.personService.fetchAdjudicationCount(person.get());
         int composerCount = this.personService.fetchComposerCount(person.get());
         int arrangerCount = this.personService.fetchArrangerCount(person.get());
-        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person.get());
 
         Optional<PersonProfileDao> profileOpt = this.personProfileRepository.fetchProfileForUser(person.get().getId());
         PersonProfileDao profile = null;
@@ -438,7 +429,7 @@ public class PersonController {
         model.addAttribute("WhitCount", personConductingResults.getBandWhitResults().size());
         model.addAttribute("AdjudicationsCount", adjudicationsCount);
         model.addAttribute("PieceCount", composerCount + arrangerCount);
-        model.addAttribute("PersonRelationships", personRelationships);
+        this.addRelationshipAttributesToModel(model, person.get());
         model.addAttribute("FilteredTo", tag.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(person.get().getNotes()));
         model.addAttribute("WinsCount", personConductingResults.getNonWhitWinsCount());
@@ -446,5 +437,13 @@ public class PersonController {
         model.addAttribute("UnplacedCount", personConductingResults.getNonWhitUnplacedCount());
 
         return "people/tabs/person-conducting";
+    }
+
+    private void addRelationshipAttributesToModel(Model model, PersonDao person) {
+        List<PersonRelationshipDao> personRelationships = this.personRelationshipService.fetchRelationshipsForPerson(person);
+        model.addAttribute("PersonRelationships", personRelationships);
+        model.addAttribute("ParentRelationships", this.personRelationshipService.fetchParentRelationshipsForPerson(person));
+        model.addAttribute("SiblingRelationships", this.personRelationshipService.fetchSiblingRelationshipsForPerson(person));
+        model.addAttribute("ChildRelationships", this.personRelationshipService.fetchChildRelationshipsForPerson(person));
     }
 }

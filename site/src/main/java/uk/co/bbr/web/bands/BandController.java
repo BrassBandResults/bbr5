@@ -70,7 +70,6 @@ public class BandController {
 
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         SiteUserDao currentUser = this.securityService.getCurrentUser();
         if (currentUser != null) {
@@ -85,7 +84,7 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
         model.addAttribute("WinsCount", bandResults.getNonWhitWinsCount());
         model.addAttribute("TopSixCount", bandResults.getNonWhitTopSixCount());
@@ -135,7 +134,6 @@ public class BandController {
 
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         model.addAttribute("Band", band.get());
         model.addAttribute("PreviousNames", previousNames);
@@ -145,7 +143,7 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
         model.addAttribute("WinsCount", bandResults.getWhitWinsCount());
         model.addAttribute("TopSixCount", bandResults.getWhitTopSixCount());
@@ -168,7 +166,6 @@ public class BandController {
         ResultDetailsDto bandResults = this.bandResultService.findResultsForBand(band.get(), ResultSetCategory.ALL);
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         model.addAttribute("Band", band.get());
         model.addAttribute("PreviousNames", previousNames);
@@ -178,7 +175,7 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
 
         return "bands/map-nearby";
@@ -199,7 +196,6 @@ public class BandController {
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
         ResultDetailsDto bandResults = this.bandResultService.findResultsForBand(band.get(), ResultSetCategory.ALL, contest.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         model.addAttribute("Band", band.get());
         model.addAttribute("PreviousNames", previousNames);
@@ -209,7 +205,7 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("FilteredTo", contest.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
         model.addAttribute("WinsCount", bandResults.getNonWhitWinsCount());
@@ -233,7 +229,6 @@ public class BandController {
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
         ResultDetailsDto bandResults = this.bandResultService.findResultsForBand(band.get(), ResultSetCategory.ALL, group.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         model.addAttribute("Band", band.get());
         model.addAttribute("PreviousNames", previousNames);
@@ -243,7 +238,7 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("FilteredTo", group.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
         model.addAttribute("WinsCount", bandResults.getNonWhitWinsCount());
@@ -267,7 +262,6 @@ public class BandController {
         List<BandRehearsalDayDao> bandRehearsalDays = this.bandRehearsalsService.fetchRehearsalDays(band.get());
         List<BandAliasDao> previousNames = this.bandAliasService.findVisibleAliases(band.get());
         ResultDetailsDto bandResults = this.bandResultService.findResultsForBand(band.get(), ResultSetCategory.ALL, tag.get());
-        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band.get());
 
         model.addAttribute("Band", band.get());
         model.addAttribute("PreviousNames", previousNames);
@@ -277,13 +271,21 @@ public class BandController {
         model.addAttribute("BandChampions", bandResults.getCurrentChampions());
         model.addAttribute("SpecialAwards", bandResults.getSpecialAwards());
         model.addAttribute("BandRehearsalDays", bandRehearsalDays);
-        model.addAttribute("BandRelationships", bandRelationships);
+        this.addRelationshipAttributesToModel(model, band.get());
         model.addAttribute("FilteredTo", tag.get().getName());
         model.addAttribute("Notes", Tools.markdownToHTML(band.get().getNotes()));
         model.addAttribute("WinsCount", bandResults.getNonWhitWinsCount());
         model.addAttribute("TopSixCount", bandResults.getNonWhitTopSixCount());
         model.addAttribute("UnplacedCount", bandResults.getNonWhitUnplacedCount());
         return "bands/band";
+    }
+
+    private void addRelationshipAttributesToModel(Model model, BandDao band) {
+        List<BandRelationshipDao> bandRelationships = this.bandRelationshipService.fetchRelationshipsForBand(band);
+        model.addAttribute("BandRelationships", bandRelationships);
+        model.addAttribute("ParentRelationships", this.bandRelationshipService.fetchParentRelationshipsForBand(band));
+        model.addAttribute("SiblingRelationships", this.bandRelationshipService.fetchSiblingRelationshipsForBand(band));
+        model.addAttribute("ChildRelationships", this.bandRelationshipService.fetchChildRelationshipsForBand(band));
     }
 }
 
