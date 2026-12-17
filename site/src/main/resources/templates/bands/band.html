@@ -27,7 +27,7 @@
             <b th:text="${FilteredTo}"></b>
         </p>
 
-        <div sec:authorize="hasRole('BBR_PRO')" class="chart-container" style="position: relative; width:15vw">
+        <div sec:authorize="hasRole('BBR_PRO')" th:if="${ResultsCount > 0}" class="chart-container" style="position: relative; width:15vw">
             <canvas id="pieChart"></canvas>
         </div>
 
@@ -72,7 +72,7 @@
 
 <div layout:fragment="scriptfooter">
     <script th:src="@{${STATIC_HOST} + '/js2023/filter-toggle.js'}"></script>
-    <script sec:authorize="hasRole('BBR_PRO')">
+    <script sec:authorize="hasRole('BBR_PRO')" th:if="${ResultsCount > 0}">
         const pieChart = document.getElementById('pieChart');
         const pieData = {
             datasets: [{
