@@ -100,6 +100,52 @@ class PersonRelationshipTests implements LoginMixin {
     }
 
     @Test
+    void testGetCategoryFlipsForRightSidePerson() throws AuthenticationFailedException {
+        // arrange
+        loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);
+
+        PersonDao alice = this.personService.fetchBySlug("alice-smith").get();
+        PersonDao bob = this.personService.fetchBySlug("bob-smith").get();
+
+        // is-father-of has category "below" (right person is below left person)
+        PersonRelationshipTypeDao isFatherOf = this.personRelationshipService.fetchTypeByName("relationship.person.is-father-of");
+        PersonRelationshipDao relationship = new PersonRelationshipDao();
+        relationship.setLeftPerson(bob);      // bob is the father
+        relationship.setRightPerson(alice);   // alice is the child
+        relationship.setRelationship(isFatherOf);
+        this.personRelationshipService.createRelationship(relationship);
+
+        // act & assert for left person (bob) - category should be "below"
+        assertEquals("below", relationship.getCategory(bob));
+
+        // act & assert for right person (alice) - category should be flipped to "above"
+        assertEquals("above", relationship.getCategory(alice));
+        logoutTestUser();
+    }
+
+    @Test
+    void testGetCategoryStaysSameForSameCategory() throws AuthenticationFailedException {
+        // arrange
+        loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);
+
+        PersonDao alice = this.personService.fetchBySlug("alice-smith").get();
+        PersonDao bob = this.personService.fetchBySlug("bob-smith").get();
+
+        // is-brother-of has category "same"
+        PersonRelationshipTypeDao isBrotherOf = this.personRelationshipService.fetchTypeByName("relationship.person.is-brother-of");
+        PersonRelationshipDao relationship = new PersonRelationshipDao();
+        relationship.setLeftPerson(bob);
+        relationship.setRightPerson(alice);
+        relationship.setRelationship(isBrotherOf);
+        this.personRelationshipService.createRelationship(relationship);
+
+        // act & assert - category should stay "same" for both sides
+        assertEquals("same", relationship.getCategory(bob));
+        assertEquals("same", relationship.getCategory(alice));
+        logoutTestUser();
+    }
+
+    @Test
     void testFetchRelationshipsForPersonIncludesReverseDirection() throws AuthenticationFailedException {
         // arrange
         loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);

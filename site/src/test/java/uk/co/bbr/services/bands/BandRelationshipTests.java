@@ -124,6 +124,29 @@ class BandRelationshipTests implements LoginMixin {
     }
 
     @Test
+    void testGetCategoryFlipsForRightSideBand() throws AuthenticationFailedException {
+        // arrange
+        loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);
+
+        BandDao rothwellTemperance = this.bandService.fetchBySlug("rothwell-temperance").get();
+        BandDao wallaceArnold = this.bandService.fetchBySlug("wallace-arnold-rothwell-band").get();
+
+        // is-parent-of has category "below" (right band is below left band)
+        BandRelationshipDao relationship = new BandRelationshipDao();
+        relationship.setLeftBand(wallaceArnold);   // wallace arnold is the parent
+        relationship.setRightBand(rothwellTemperance); // rothwell is the child
+        relationship.setRelationship(this.bandRelationshipService.fetchIsParentOfRelationship());
+        this.bandRelationshipService.createRelationship(relationship);
+
+        // act & assert for left band - category should be "below"
+        assertEquals("below", relationship.getCategory(wallaceArnold));
+
+        // act & assert for right band - category should be flipped to "above"
+        assertEquals("above", relationship.getCategory(rothwellTemperance));
+        logoutTestUser();
+    }
+
+    @Test
     void testCreateBandRelationshipWithStartDateAfterEndDateFails() throws AuthenticationFailedException {
         // arrange
         loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);

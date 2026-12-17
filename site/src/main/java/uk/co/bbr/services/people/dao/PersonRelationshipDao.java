@@ -75,7 +75,17 @@ public class PersonRelationshipDao extends AbstractDao {
     }
 
     public String getCategory(PersonDao person) {
-        return this.relationship.getCategory();
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.relationship.getCategory();
+        } else {
+            // Person is on the right side, flip the category
+            String category = this.relationship.getCategory();
+            return switch (category) {
+                case "above" -> "below";
+                case "below" -> "above";
+                default -> category;
+            };
+        }
     }
 
     public void setLeftPersonName(String value) {

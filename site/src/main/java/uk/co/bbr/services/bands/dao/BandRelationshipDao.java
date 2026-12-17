@@ -95,6 +95,16 @@ public class BandRelationshipDao extends AbstractDao {
     }
 
     public String getCategory(BandDao band) {
-        return this.relationship.getCategory();
+        if (this.leftBand.getId().equals(band.getId())) {
+            return this.relationship.getCategory();
+        } else {
+            // Band is on the right side, flip the category
+            String category = this.relationship.getCategory();
+            return switch (category) {
+                case "above" -> "below";
+                case "below" -> "above";
+                default -> category;
+            };
+        }
     }
 }
