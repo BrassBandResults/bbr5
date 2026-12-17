@@ -77,6 +77,7 @@
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BY-SECTION/championship" th:text="#{menu.pieces.by-section}">By Section</a>
                         <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BEST-OWN-CHOICE" th:text="#{menu.pieces.successful}">Successful</a>
+                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/USAGE" sec:authorize="hasRole('BBR_PRO')" th:text="#{menu.pieces.performance-counts}">Performance Counts</a>
                     </div>
                 </div>
 
