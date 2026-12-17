@@ -29,6 +29,7 @@ import uk.co.bbr.services.pieces.sql.dto.BestPieceSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.OwnChoiceUsagePieceSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.PieceSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.PieceUsageCountSqlDto;
+import uk.co.bbr.services.pieces.sql.dto.PieceUsageRankingSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.PiecesPerSectionSqlDto;
 import uk.co.bbr.services.pieces.sql.dto.SetTestUsagePieceSqlDto;
 import uk.co.bbr.services.pieces.types.PieceCategory;
@@ -327,6 +328,11 @@ public class PieceServiceImpl implements PieceService, SlugTools {
     @Override
     public List<PiecesPerSectionSqlDto> fetchPiecesForSection(SectionDao section) {
         return PieceSql.piecesForSection(this.entityManager, section.getSlug());
+    }
+
+    @Override
+    public List<PieceUsageRankingSqlDto> fetchPieceUsageRanking(Integer yearFrom, Integer yearTo, String regionSlug, String sectionSlug, String contestGroupSlug, String contestSlug, String pieceType) {
+        return PieceSql.selectPieceUsageRanking(this.entityManager, yearFrom, yearTo, regionSlug, sectionSlug, contestGroupSlug, contestSlug, pieceType);
     }
 
     @Override
