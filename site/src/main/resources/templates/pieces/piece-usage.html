@@ -49,9 +49,9 @@
             </select>
         </div>
         <div class="form-group col-md-2 d-flex align-items-end justify-content-end">
-            <a class="btn btn-secondary me-2" th:text="#{page.piece-usage.download.csv}"
+            <button type="submit" class="btn btn-primary me-2" style="margin-top: 10px" th:text="#{page.piece-usage.filter.apply}">Apply</button>
+            <a class="btn btn-secondary text-white" th:text="#{page.piece-usage.download.csv}"
                th:href="@{/pieces/USAGE.csv(yearFrom=${YearFrom}, yearTo=${YearTo}, region=${RegionSlug}, section=${SectionSlug}, group=${ContestGroupSlug}, pieceType=${PieceType})}">Download CSV</a>
-            <button type="submit" class="btn btn-primary" style="margin-top: 10px" th:text="#{page.piece-usage.filter.apply}">Apply</button>
         </div>
     </form>
 

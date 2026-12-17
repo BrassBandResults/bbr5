@@ -147,6 +147,28 @@ class BandRelationshipTests implements LoginMixin {
     }
 
     @Test
+    void testReformedRelationshipCategoryIsCorrect() throws AuthenticationFailedException {
+        // arrange
+        loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);
+
+        // act
+        var allTypes = this.bandRelationshipService.listTypes();
+
+        // assert - reformed-as has reformed-from as its reverse, so it's a single row
+        // "reformed-as" means left band became right band (successor), so category should be 'below'
+        var reformedAs = allTypes.stream()
+                .filter(t -> "relationship.band.reformed-as".equals(t.getName()))
+                .findFirst();
+        assertTrue(reformedAs.isPresent(), "reformed-as relationship type should exist");
+        assertEquals("below", reformedAs.get().getCategory(),
+                "reformed-as should have category 'below' (successor appears below predecessor)");
+        assertEquals("relationship.band.reformed-from", reformedAs.get().getReverseName(),
+                "reformed-as reverse name should be reformed-from");
+
+        logoutTestUser();
+    }
+
+    @Test
     void testCreateBandRelationshipWithStartDateAfterEndDateFails() throws AuthenticationFailedException {
         // arrange
         loginTestUser(this.securityService, this.jwtService, TestUser.TEST_MEMBER);
