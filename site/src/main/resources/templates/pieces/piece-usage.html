@@ -9,13 +9,15 @@
     <p th:text="#{page.piece-usage.description}">This page shows pieces ranked by the total number of times they have been performed in competitions. Each individual band performance is counted separately.</p>
 
     <form method="get" action="/pieces/USAGE" class="form-row mb-4">
-        <div class="form-group col-md-2">
-            <label for="yearFrom" th:text="#{page.piece-usage.filter.year-from}">From Year</label>
-            <input type="number" class="form-control" id="yearFrom" name="yearFrom" th:value="${YearFrom}">
-        </div>
-        <div class="form-group col-md-2">
-            <label for="yearTo" th:text="#{page.piece-usage.filter.year-to}">To Year</label>
-            <input type="number" class="form-control" id="yearTo" name="yearTo" th:value="${YearTo}">
+        <div class="form-group col-md-3">
+            <label th:text="#{page.piece-usage.filter.year}">Year</label>
+            <div class="input-group">
+                <input type="number" class="form-control" id="yearFrom" name="yearFrom" th:value="${YearFrom}" th:title="#{page.piece-usage.filter.year-from}">
+                <div class="input-group-append">
+                    <span class="input-group-text">-</span>
+                </div>
+                <input type="number" class="form-control" id="yearTo" name="yearTo" th:value="${YearTo}" th:title="#{page.piece-usage.filter.year-to}">
+            </div>
         </div>
         <div class="form-group col-md-2">
             <label for="region" th:text="#{page.piece-usage.filter.region}">Region</label>
@@ -32,14 +34,14 @@
             </select>
         </div>
         <div class="form-group col-md-2">
-            <label for="group" th:text="#{page.piece-usage.filter.series}">Series</label>
+            <label for="group" th:text="#{page.piece-usage.filter.contest}">Contest</label>
             <select class="form-control" id="group" name="group">
-                <option value="" th:text="#{page.piece-usage.filter.all-series}">All Series</option>
+                <option value="" th:text="#{page.piece-usage.filter.all-contests}">All Contests</option>
                 <option th:each="group : ${ContestGroups}" th:value="${group.slug}" th:text="${group.name}" th:selected="${group.slug == ContestGroupSlug}"></option>
             </select>
         </div>
         <div class="form-group col-md-2">
-            <label for="pieceType" th:text="#{page.piece-usage.filter.piece-type}">Piece Type</label>
+            <label for="pieceType" th:text="#{page.piece-usage.filter.set-test-own-choice}">Set Test/Own Choice</label>
             <select class="form-control" id="pieceType" name="pieceType">
                 <option value="BOTH" th:text="#{page.piece-usage.filter.both}" th:selected="${PieceType == 'BOTH'}">Both</option>
                 <option value="SET_TEST" th:text="#{page.piece-usage.filter.set-test}" th:selected="${PieceType == 'SET_TEST'}">Set Test</option>
@@ -56,7 +58,6 @@
         <tr>
             <th th:text="#{page.column-header.name}">Piece</th>
             <th th:text="#{page.column-header.composer}">Composer</th>
-            <th th:text="#{page.column-header.year}">Year</th>
             <th th:text="#{page.piece-usage.column.set-test}">Set Test</th>
             <th th:text="#{page.piece-usage.column.own-choice}">Own Choice</th>
             <th th:text="#{page.piece-usage.column.total}">Total</th>
@@ -66,7 +67,6 @@
         <tr th:each="piece : ${PieceRankings}">
             <td class="bbr-piece" nowrap><span th:replace="~{links/piece-link.html :: pieceLink(${piece.piece})}">Piece Title</span></td>
             <td class="composer person"><span th:replace="~{links/person-link.html :: personLinkWithUnknown(${piece.piece.composer})}"></span></td>
-            <td th:text="${piece.piece.year}"></td>
             <td th:text="${piece.setTestCount}"></td>
             <td th:text="${piece.ownChoiceCount}"></td>
             <td th:text="${piece.totalCount}"></td>
