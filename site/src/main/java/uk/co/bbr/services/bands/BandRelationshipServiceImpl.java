@@ -89,6 +89,27 @@ public class BandRelationshipServiceImpl implements BandRelationshipService, Slu
     }
 
     @Override
+    public List<BandRelationshipDao> fetchParentRelationshipsForBand(BandDao band) {
+        return this.fetchRelationshipsForBand(band).stream()
+                .filter(r -> "above".equals(r.getCategory(band)))
+                .toList();
+    }
+
+    @Override
+    public List<BandRelationshipDao> fetchSiblingRelationshipsForBand(BandDao band) {
+        return this.fetchRelationshipsForBand(band).stream()
+                .filter(r -> "same".equals(r.getCategory(band)))
+                .toList();
+    }
+
+    @Override
+    public List<BandRelationshipDao> fetchChildRelationshipsForBand(BandDao band) {
+        return this.fetchRelationshipsForBand(band).stream()
+                .filter(r -> "below".equals(r.getCategory(band)))
+                .toList();
+    }
+
+    @Override
     public Optional<BandRelationshipDao> fetchById(Long relationshipId) {
         return this.bandRelationshipRepository.fetchById(relationshipId);
     }

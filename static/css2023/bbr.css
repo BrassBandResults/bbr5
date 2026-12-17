@@ -39,3 +39,74 @@ ul.list-lookup {
   color: #FFF;
   list-style-type: none;
 }
+
+.relationship-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin: 2rem 0;
+}
+
+.relationship-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.relationship-section h5 {
+    width: 100%;
+    text-align: left;
+    margin-bottom: 0.5rem;
+    color: #6c757d;
+}
+
+.relationship-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.relationship-box {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    background-color: #f8f9fa;
+    text-align: center;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.relationship-middle-row {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.relationship-center-box {
+    border: 2px solid #0d6efd;
+    border-radius: 4px;
+    padding: 0.75rem 1.5rem;
+    background-color: #e7f1ff;
+    text-align: center;
+    min-width: 200px;
+}
+
+.relationship-line {
+    width: 2px;
+    height: 1rem;
+    background-color: #dee2e6;
+}
+
+.relationship-type {
+    font-size: 0.8rem;
+    color: #6c757d;
+}

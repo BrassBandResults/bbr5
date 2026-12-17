@@ -19,4 +19,7 @@ public class PersonRelationshipTypeDao extends AbstractDao {
 
     @Column(name="reverse_name", nullable=false)
     private String reverseName;
+
+    @Column(name="category", nullable=false)
+    private String category;
 }

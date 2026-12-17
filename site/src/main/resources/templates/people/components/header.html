@@ -15,16 +15,38 @@
     </div>
     <span th:replace="~{components/aliases.html :: previousNames(${PreviousNames})}"></span>
     <br/>
-    <span th:if="${PersonRelationships != null && PersonRelationships.size > 0}">
-        <b th:text="#{page.field-prompt.relationships}">Relationships:</b>
-        <ul>
-            <li th:each="relationship : ${PersonRelationships}">
-                <span th:text="#{${relationship.relationshipName(Person)}}">relationship</span>
+    <div th:if="${PersonRelationships != null && PersonRelationships.size > 0}" class="relationship-diagram">
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ParentRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ParentRelationships}">
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.reverseRelationshipName(Person)}}"></span>
+                </div>
+            </div>
+            <div class="relationship-line"></div>
+        </div>
+
+        <div class="relationship-middle-row">
+            <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
                 <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
-            </li>
-        </ul>
-        <br/>
-    </span>
+                <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+            </div>
+            <div class="relationship-center-box">
+                <span th:replace="~{links/person-link.html :: personLink(${Person})}"></span>
+            </div>
+        </div>
+
+        <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
+
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ChildRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ChildRelationships}">
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                </div>
+            </div>
+        </div>
+    </div>
     <div style="white-space: pre-line" th:utext="${Notes}">Notes</div>
     <br/>
 </div>

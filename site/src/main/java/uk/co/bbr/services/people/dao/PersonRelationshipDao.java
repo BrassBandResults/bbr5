@@ -25,6 +25,7 @@ public class PersonRelationshipDao extends AbstractDao {
     private PersonDao leftPerson;
 
     @Column(name="left_person_name")
+    @Setter
     private String leftPersonName;
 
     @ManyToOne(fetch=FetchType.EAGER, optional=false)
@@ -38,6 +39,7 @@ public class PersonRelationshipDao extends AbstractDao {
     private PersonDao rightPerson;
 
     @Column(name="right_person_name")
+    @Setter
     private String rightPersonName;
 
     public String relationshipName(PersonDao person) {
@@ -48,12 +50,56 @@ public class PersonRelationshipDao extends AbstractDao {
         }
     }
 
+    public String reverseRelationshipName(PersonDao person) {
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.relationship.getReverseName();
+        } else {
+            return this.relationship.getName();
+        }
+    }
+
     public PersonDao otherPerson(PersonDao person) {
         if (this.leftPerson.getId().equals(person.getId())) {
             return this.rightPerson;
         } else {
             return this.leftPerson;
         }
+    }
+
+    public String otherPersonName(PersonDao person) {
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.rightPersonName;
+        } else {
+            return this.leftPersonName;
+        }
+    }
+
+    public String getCategory(PersonDao person) {
+        if (this.leftPerson.getId().equals(person.getId())) {
+            return this.relationship.getCategory();
+        } else {
+            // Person is on the right side, flip the category
+            String category = this.relationship.getCategory();
+            return switch (category) {
+                case "above" -> "below";
+                case "below" -> "above";
+                default -> category;
+            };
+        }
+    }
+
+    public void setLeftPersonName(String value) {
+        if (value != null) {
+            value = value.strip();
+        }
+        this.leftPersonName = value;
+    }
+
+    public void setRightPersonName(String value) {
+        if (value != null) {
+            value = value.strip();
+        }
+        this.rightPersonName = value;
     }
 
 }

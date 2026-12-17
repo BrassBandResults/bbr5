@@ -44,10 +44,12 @@ public class PersonRelationshipsController {
 
         model.addAttribute("Person", person.get());
         model.addAttribute("PersonRelationships", relationships);
+        model.addAttribute("ParentRelationships", this.personRelationshipService.fetchParentRelationshipsForPerson(person.get()));
+        model.addAttribute("SiblingRelationships", this.personRelationshipService.fetchSiblingRelationshipsForPerson(person.get()));
+        model.addAttribute("ChildRelationships", this.personRelationshipService.fetchChildRelationshipsForPerson(person.get()));
         model.addAttribute("RelationshipTypes", relationshipTypes);
         return "people/person-relationships";
     }
-
 
 
     @IsBbrMember
@@ -64,7 +66,7 @@ public class PersonRelationshipsController {
 
         Optional<PersonRelationshipDao> relationship = this.personRelationshipService.fetchById(relationshipId);
         if (relationship.isEmpty()) {
-            throw NotFoundException.relationshipNotFoundById(relationshipId);
+            throw NotFoundException.personRelationshipNotFoundById(relationshipId);
         }
 
         this.personRelationshipService.deleteRelationship(relationship.get());
@@ -75,20 +77,24 @@ public class PersonRelationshipsController {
     @IsBbrMember
     @PostMapping("/people/{personSlug:[\\-_a-z\\d]{2,}}/edit-relationships/add")
     public String personRelationshipsCreate(@PathVariable("personSlug") String personSlug, @RequestParam("RightPersonSlug") String rightPersonSlug,
-                                                                                           @RequestParam("RelationshipTypeId") String relationshipTypeId) {
-        Optional<PersonDao> leftPerson = this.personService.fetchBySlug(personSlug);
-        if (leftPerson.isEmpty()) {
+                                                                                     @RequestParam(name="RightPersonName",required=false) String rightPersonName,
+                                                                                     @RequestParam("RelationshipTypeId") String relationshipTypeId,
+                                                                                     @RequestParam(name="Direction",required=false) String direction) {
+        Optional<PersonDao> currentPerson = this.personService.fetchBySlug(personSlug);
+        if (currentPerson.isEmpty()) {
             throw NotFoundException.personNotFoundBySlug(personSlug);
         }
 
-        if (leftPerson.get().isLocked()) {
+        if (currentPerson.get().isLocked()) {
             return "redirect:/people/{personSlug}";
         }
 
-        Optional<PersonDao> rightPerson = this.personService.fetchBySlug(rightPersonSlug);
-        if (rightPerson.isEmpty()) {
-            throw NotFoundException.personNotFoundBySlug(personSlug);
+        Optional<PersonDao> otherPerson = this.personService.fetchBySlug(rightPersonSlug);
+        if (otherPerson.isEmpty()) {
+            throw NotFoundException.personNotFoundBySlug(rightPersonSlug);
         }
+
+        String otherPersonName = (rightPersonName == null || rightPersonName.strip().length() == 0) ? otherPerson.get().getName() : rightPersonName.strip();
 
         Optional<PersonRelationshipTypeDao> relationshipType = this.personRelationshipService.fetchTypeById(Long.parseLong(relationshipTypeId));
         if (relationshipType.isEmpty()) {
@@ -96,13 +102,22 @@ public class PersonRelationshipsController {
         }
 
         PersonRelationshipDao newRelationship = new PersonRelationshipDao();
-        newRelationship.setLeftPerson(leftPerson.get());
         newRelationship.setRelationship(relationshipType.get());
-        newRelationship.setRightPerson(rightPerson.get());
+
+        if ("reverse".equalsIgnoreCase(direction)) {
+            newRelationship.setLeftPerson(otherPerson.get());
+            newRelationship.setLeftPersonName(otherPersonName);
+            newRelationship.setRightPerson(currentPerson.get());
+            newRelationship.setRightPersonName(currentPerson.get().getName());
+        } else {
+            newRelationship.setLeftPerson(currentPerson.get());
+            newRelationship.setLeftPersonName(currentPerson.get().getName());
+            newRelationship.setRightPerson(otherPerson.get());
+            newRelationship.setRightPersonName(otherPersonName);
+        }
 
         this.personRelationshipService.createRelationship(newRelationship);
 
         return REDIRECT_TO_PERSON_RELATIONSHIPS;
     }
 }
-

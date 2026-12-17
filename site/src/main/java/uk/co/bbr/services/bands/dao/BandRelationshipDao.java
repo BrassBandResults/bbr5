@@ -70,6 +70,14 @@ public class BandRelationshipDao extends AbstractDao {
         }
     }
 
+    public String reverseRelationshipName(BandDao band) {
+        if (this.leftBand.getId().equals(band.getId())) {
+            return this.relationship.getReverseName();
+        } else {
+            return this.relationship.getName();
+        }
+    }
+
     public BandDao otherBand(BandDao band) {
         if (this.leftBand.getId().equals(band.getId())) {
             return this.rightBand;
@@ -83,6 +91,20 @@ public class BandRelationshipDao extends AbstractDao {
             return this.rightBandName;
         } else {
             return this.leftBandName;
+        }
+    }
+
+    public String getCategory(BandDao band) {
+        if (this.leftBand.getId().equals(band.getId())) {
+            return this.relationship.getCategory();
+        } else {
+            // Band is on the right side, flip the category
+            String category = this.relationship.getCategory();
+            return switch (category) {
+                case "above" -> "below";
+                case "below" -> "above";
+                default -> category;
+            };
         }
     }
 }

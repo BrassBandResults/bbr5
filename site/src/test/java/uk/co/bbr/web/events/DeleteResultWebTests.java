@@ -163,7 +163,7 @@ class DeleteResultWebTests implements LoginMixin {
         String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/2010-03-01/result/3/delete", String.class);
         assertNotNull(response);
         assertTrue(response.contains("This result has linked performances and cannot be deleted."));
-        assertTrue(response.contains("page.delete-result-blocked.delete-performance"));
+        assertTrue(response.contains(">Delete<"));
     }
 
     @Test
@@ -174,7 +174,7 @@ class DeleteResultWebTests implements LoginMixin {
         String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/2010-03-01/result/3/delete", String.class);
         assertNotNull(response);
         assertTrue(response.contains("This result has linked performances and cannot be deleted."));
-        assertFalse(response.contains("page.delete-result-blocked.delete-performance"));
+        assertFalse(response.contains(">Delete<"));
     }
 
     @Test

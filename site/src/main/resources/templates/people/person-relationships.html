@@ -7,22 +7,43 @@
 <div layout:fragment="content">
     <h2><span th:replace="~{links/person-link.html :: personLink(${Person})}"></span> <span th:text="#{page.person-relationships.page-header}" th:remove="tag">Relationships</span></h2>
 
-    <table class="table table-hover sortable">
-        <tbody>
-        <tr th:each="relationship : ${PersonRelationships}">
-            <td>
-                <span th:if="${Person.slug == relationship.leftPerson.slug}" th:text="${Person.name}">Person Name</span>
-                <span th:if="${Person.slug != relationship.leftPerson.slug}"><span th:replace="~{links/person-link.html :: personLink(${relationship.leftPerson})}">Person Name</span></span>
-            </td>
-            <td th:text="#{${relationship.relationship.name}}"></td>
-            <td>
-                <span th:if="${Person.slug == relationship.rightPerson.slug}" th:text="${Person.name}">Person Name</span>
-                <span th:if="${Person.slug != relationship.rightPerson.slug}"><span th:replace="~{links/person-link.html :: personLink(${relationship.rightPerson})}">Person Name</span></span>
-            </td>
-            <td><span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span></td>
-        </tr>
-        </tbody>
-    </table>
+    <div class="relationship-diagram">
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ParentRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ParentRelationships}">
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span class="relationship-type" th:text="#{${relationship.reverseRelationshipName(Person)}}"></span>
+                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+                </div>
+            </div>
+            <div class="relationship-line"></div>
+        </div>
+
+        <div class="relationship-middle-row">
+            <div class="relationship-box" th:each="relationship : ${SiblingRelationships}">
+                <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+            </div>
+            <div class="relationship-center-box">
+                <span th:replace="~{links/person-link.html :: personLink(${Person})}"></span>
+            </div>
+        </div>
+
+        <div class="relationship-line"></div>
+
+        <div class="relationship-line" th:if="${not #lists.isEmpty(ChildRelationships)}"></div>
+
+        <div class="relationship-section" th:if="${not #lists.isEmpty(ChildRelationships)}">
+            <div class="relationship-row">
+                <div class="relationship-box" th:each="relationship : ${ChildRelationships}">
+                    <span class="relationship-type" th:text="#{${relationship.relationshipName(Person)}}"></span>
+                    <span th:replace="~{links/person-link.html :: personLink(${relationship.otherPerson(Person)})}">Person Name</span>
+                    <span th:replace="~{buttons/relationships.html :: deletePersonRelationship(${Person}, ${relationship})}">delete</span>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <br/>
     <br/>
@@ -32,6 +53,10 @@
         <select name="RelationshipTypeId" id="relationship-type-dropdown" class="form-select">
             <option th:each="relationshipType : ${RelationshipTypes}" th:value="${relationshipType.id}" th:text="#{${relationshipType.name}}"></option>
         </select><br/><br/>
+        <div class="form-check">
+            <input type="checkbox" name="Direction" value="reverse" id="reverse-direction" class="form-check-input"/>
+            <label class="form-check-label" for="reverse-direction" th:text="#{page.person-relationships.direction.reverse-checkbox}">Reverse direction, make this person the left hand side of the relationship</label>
+        </div>
         <input id="right-person" th:placeholder="#{page.person-relationships.add-person-placeholder}" autocomplete="off" class="form-control" type="text" maxlength="100" onkeyup="lookupMandatory('right-person', 'person');"/>
         <br/>
         <input type="hidden" id="right-person-slug" name="RightPersonSlug"/>

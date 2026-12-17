@@ -40,6 +40,9 @@ public class BandRelationshipsController {
 
         model.addAttribute("Band", band.get());
         model.addAttribute("BandRelationships", relationships);
+        model.addAttribute("ParentRelationships", this.bandRelationshipService.fetchParentRelationshipsForBand(band.get()));
+        model.addAttribute("SiblingRelationships", this.bandRelationshipService.fetchSiblingRelationshipsForBand(band.get()));
+        model.addAttribute("ChildRelationships", this.bandRelationshipService.fetchChildRelationshipsForBand(band.get()));
         model.addAttribute("RelationshipTypes", relationshipTypes);
         return "bands/band-relationships";
     }

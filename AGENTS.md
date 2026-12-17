@@ -232,6 +232,9 @@ The application requires these environment variables:
 - Make sure that all database migrations work with both h2 and Azure SQL Server
 - When changing code, add a unit test that matches existing patterns
 
+## Azure SQL Server Migration Limitations
+- Azure SQL Server does not allow ALTER TABLE (schema changes) and UPDATE (data changes) statements in the same Flyway migration. If a migration requires both adding/modifying columns and seeding data, split it into two separate migrations: one for the schema change (ALTER TABLE) and one for the data seeding (UPDATE).
+
 ## Useful Starting Points
 
 - **New feature**: Add service domain in `services/`, controller in `web/`, templates in `templates/`
