@@ -181,6 +181,14 @@ class PieceProWebTests implements LoginMixin {
         assertTrue(response.contains("Test Piece Usage"));
     }
 
+    @Test
+    void testPieceUsageCsvDownloadReturnsSuccessfully() {
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/pieces/USAGE.csv", String.class);
+        assertNotNull(response);
+
+        assertTrue(response.contains("Piece,Composer,Year,Set Test,Own Choice,Total"));
+    }
+
 }
 
 
