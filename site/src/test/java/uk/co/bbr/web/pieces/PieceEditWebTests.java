@@ -163,6 +163,80 @@ class PieceEditWebTests implements LoginMixin {
 
 
     @Test
+    void testSubmitEditGroupPageClearsComposerAndArranger() {
+        // arrange
+        // First set a composer and arranger on the piece via the REST endpoint
+        Optional<PersonDao> composer = this.personService.fetchBySlug("mr-composer");
+        Optional<PersonDao> arranger = this.personService.fetchBySlug("mr-arranger");
+        assertTrue(composer.isPresent());
+        assertTrue(arranger.isPresent());
+
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        CsrfToken csrfToken = csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken.getHeaderName(), csrfToken.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken.getToken());
+
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("name", "Year of the Dragon");
+        map.add("notes", "");
+        map.add("year", "");
+        map.add("category", PieceCategory.MARCH.getCode());
+        map.add("composerName", composer.get().getName());
+        map.add("composerSlug", composer.get().getSlug());
+        map.add("arrangerName", arranger.get().getName());
+        map.add("arrangerSlug", arranger.get().getSlug());
+        map.add("_csrf", csrfToken.getToken());
+        map.add("_csrf_header", SecurityFilter.CSRF_HEADER_NAME);
+
+        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
+
+        // act - first set the composer and arranger
+        ResponseEntity<String> response = this.restTemplate.postForEntity("http://localhost:" + port + "/pieces/year-of-the-dragon/edit", request, String.class);
+
+        // assert - verify they are set
+        assertEquals(HttpStatus.OK, response.getStatusCode());
+
+        Optional<PieceDao> piece = this.pieceService.fetchBySlug("year-of-the-dragon");
+        assertTrue(piece.isPresent());
+        assertEquals("mr-composer", piece.get().getComposer().getSlug());
+        assertEquals("mr-arranger", piece.get().getArranger().getSlug());
+
+        // Now clear the composer and arranger by submitting empty slugs
+        CsrfToken csrfToken2 = csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken2.getHeaderName(), csrfToken2.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken2.getToken());
+
+        MultiValueMap<String, String> map2 = new LinkedMultiValueMap<>();
+        map2.add("name", "Year of the Dragon");
+        map2.add("notes", "");
+        map2.add("year", "");
+        map2.add("category", PieceCategory.MARCH.getCode());
+        map2.add("composerName", "");
+        map2.add("composerSlug", "");
+        map2.add("arrangerName", "");
+        map2.add("arrangerSlug", "");
+        map2.add("_csrf", csrfToken2.getToken());
+        map2.add("_csrf_header", SecurityFilter.CSRF_HEADER_NAME);
+
+        HttpEntity<MultiValueMap<String, String>> request2 = new HttpEntity<>(map2, headers);
+
+        // act - clear the composer and arranger
+        ResponseEntity<String> response2 = this.restTemplate.postForEntity("http://localhost:" + port + "/pieces/year-of-the-dragon/edit", request2, String.class);
+
+        // assert
+        assertEquals(HttpStatus.OK, response2.getStatusCode());
+
+        piece = this.pieceService.fetchBySlug("year-of-the-dragon");
+        assertTrue(piece.isPresent());
+        assertEquals("Year of the Dragon", piece.get().getName());
+        // Verify composer and arranger have been cleared (set to null)
+        assertEquals(null, piece.get().getComposer());
+        assertEquals(null, piece.get().getArranger());
+    }
+
+    @Test
     void testSubmitEditGroupPageFailsWhereSlugIsNotFound() {
         // arrange
         HttpHeaders headers = new HttpHeaders();

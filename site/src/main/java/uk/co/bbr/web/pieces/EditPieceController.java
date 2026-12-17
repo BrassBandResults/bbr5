@@ -67,14 +67,14 @@ public class EditPieceController {
         existingPiece.setNotes(submittedPiece.getNotes());
         existingPiece.setCategory(PieceCategory.fromCode(submittedPiece.getCategory()));
 
-        if (submittedPiece.getComposerSlug() != null) {
+        if (submittedPiece.getComposerSlug() != null && submittedPiece.getComposerSlug().trim().length() > 0) {
             Optional<PersonDao> composer = this.personService.fetchBySlug(submittedPiece.getComposerSlug());
             composer.ifPresent(existingPiece::setComposer);
         }
         else {
             existingPiece.setComposer(null);
         }
-        if (submittedPiece.getArrangerSlug() != null) {
+        if (submittedPiece.getArrangerSlug() != null && submittedPiece.getArrangerSlug().trim().length() > 0) {
             Optional<PersonDao> arranger = this.personService.fetchBySlug(submittedPiece.getArrangerSlug());
             arranger.ifPresent(existingPiece::setArranger);
         } else {
