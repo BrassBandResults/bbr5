@@ -5,6 +5,7 @@
     </h2>
     <div sec:authorize="hasRole('BBR_SUPERUSER')">
         <span th:replace="~{buttons/edit.html :: editContest(${Contest})}"></span>
+        <a th:href="${'/contests/' + Contest.slug + '/tags'}" th:text="#{page.contest.link.manage-tags}" class="btn btn-sm btn-outline-secondary">Manage Tags</a>
     </div>
     <small th:if="${Contest.qualifiesFor != null}">
         <span th:text="#{page.contest.prompt.qualifies-for}">Qualifying contest for</span>

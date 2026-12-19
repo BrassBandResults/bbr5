@@ -28,6 +28,8 @@ public interface ContestGroupService {
     GroupListDto listUnusedGroups();
 
     ContestGroupDao addGroupTag(ContestGroupDao group, ContestTagDao tag);
+
+    ContestGroupDao removeGroupTag(ContestGroupDao group, ContestTagDao tag);
     ContestGroupDetailsDto fetchDetail(ContestGroupDao groupGroup);
     ContestGroupYearsDetailsDto fetchYearsBySlug(String groupSlug);
 

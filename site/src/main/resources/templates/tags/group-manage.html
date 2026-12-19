@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org">
+<head>
+    <title th:text="@{#{page.tag-manage.title-group(${Group.name})} + ' - Brass Band Results'}">Manage Tags - Brass Band Results</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2 th:text="#{page.tag-manage.title-group(${Group.name})}">Manage Tags for Group</h2>
+
+    <div class="mb-3">
+        <h3 th:text="#{page.tag-manage.current-tags}">Current Tags</h3>
+        <div th:if="${Group.tags.isEmpty()}">
+            <p th:text="#{page.tag-manage.no-tags}">No tags assigned to this group.</p>
+        </div>
+        <div th:unless="${Group.tags.isEmpty()}">
+            <span th:each="tag : ${Group.tags}">
+                <a class="bg-info text-white p-1 rounded bbr-tag me-2" th:href="@{'/tags/'+${tag.slug}}" th:text="${tag.name}">Tag Name</a>
+                <form th:action="${'/contests/' + Group.slug + '/tags'}" method="post" class="d-inline">
+                    <input type="hidden" name="tagToRemove" th:value="${tag.slug}"/>
+                    <button type="submit" class="btn btn-sm btn-outline-danger" th:text="#{page.buttons.remove}">Remove</button>
+                    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                </form>
+            </span>
+        </div>
+    </div>
+
+    <form th:object="${Form}"
+          th:action="${'/contests/' + Group.slug + '/tags'}"
+          method="post">
+        <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="@{#{${err}}}"></li>
+            </ul>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="tagToAdd" th:text="#{page.tag-manage.add-tag}">Add Tag:</label>
+            <select id="tagToAdd" class="form-select" th:field="*{tagToAdd}">
+                <option value="" th:text="#{page.tag-manage.select-tag}">Select a tag...</option>
+                <option th:each="tag : ${AllTags}" th:if="${!Group.tags.contains(tag)}" th:value="${tag.name}" th:text="${tag.name}">Tag Name</option>
+            </select>
+        </div>
+
+        <input type="submit" th:value="#{page.tag-manage.add}" class="btn btn-outline-success"/>
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <a th:href="${'/contests/' + Group.slug}" th:text="#{page.buttons.cancel-without-saving}" class="btn btn-light">Cancel without saving</a>
+    </form>
+</div>
+
+<div layout:fragment="feedback">
+</div>
+
+</body>
+</html>

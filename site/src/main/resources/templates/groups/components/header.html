@@ -2,6 +2,7 @@
     <h2 th:text="${Group.name}">Group Name</h2>
     <div sec:authorize="hasRole('BBR_SUPERUSER')">
         <span th:replace="~{buttons/edit.html :: editGroup(${Group})}"></span>
+        <a th:href="${'/contests/' + Group.slug + '/tags'}" th:text="#{page.group.link.manage-tags}" class="btn btn-sm btn-outline-secondary">Manage Tags</a>
     </div>
     <span th:replace="~{components/aliases.html :: previousNames(${PreviousNames})}"></span>
     <br/>

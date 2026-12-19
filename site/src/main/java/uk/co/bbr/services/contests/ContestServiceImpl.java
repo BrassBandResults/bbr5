@@ -19,6 +19,7 @@ import uk.co.bbr.services.regions.RegionService;
 import uk.co.bbr.services.security.SecurityService;
 import uk.co.bbr.services.tags.dao.ContestTagDao;
 import uk.co.bbr.web.security.annotations.IsBbrMember;
+import uk.co.bbr.web.security.annotations.IsBbrSuperuser;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -214,6 +215,13 @@ public class ContestServiceImpl implements ContestService, SlugTools {
     @IsBbrMember
     public ContestDao addContestTag(ContestDao contest, ContestTagDao tag) {
         contest.getTags().add(tag);
+        return this.update(contest);
+    }
+
+    @Override
+    @IsBbrMember
+    public ContestDao removeContestTag(ContestDao contest, ContestTagDao tag) {
+        contest.getTags().removeIf(t -> t.getId().equals(tag.getId()));
         return this.update(contest);
     }
 

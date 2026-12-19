@@ -32,6 +32,8 @@ public interface ContestService {
 
     ContestDao addContestTag(ContestDao contest, ContestTagDao tag);
 
+    ContestDao removeContestTag(ContestDao contest, ContestTagDao tag);
+
     List<ContestAliasDao> fetchAliases(ContestDao contest);
 
     Optional<ContestDao> fetchByExactName(String contestName);
