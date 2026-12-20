@@ -37,6 +37,7 @@ import uk.co.bbr.services.pieces.dao.PieceDao;
 import uk.co.bbr.services.security.SecurityService;
 import uk.co.bbr.services.tags.dao.ContestTagDao;
 import uk.co.bbr.web.security.annotations.IsBbrMember;
+import uk.co.bbr.web.security.annotations.IsBbrSuperuser;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -202,6 +203,13 @@ public class ContestGroupServiceImpl implements ContestGroupService, SlugTools {
     @IsBbrMember
     public ContestGroupDao addGroupTag(ContestGroupDao group, ContestTagDao tag) {
         group.getTags().add(tag);
+        return this.update(group);
+    }
+
+    @Override
+    @IsBbrMember
+    public ContestGroupDao removeGroupTag(ContestGroupDao group, ContestTagDao tag) {
+        group.getTags().removeIf(t -> t.getId().equals(tag.getId()));
         return this.update(group);
     }
 
