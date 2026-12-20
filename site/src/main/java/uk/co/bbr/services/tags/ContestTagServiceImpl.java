@@ -15,6 +15,7 @@ import uk.co.bbr.services.security.SecurityService;
 import uk.co.bbr.services.tags.sql.ContestTagSql;
 import uk.co.bbr.services.tags.sql.dto.TagListSqlDto;
 import uk.co.bbr.web.security.annotations.IsBbrMember;
+import uk.co.bbr.web.security.annotations.IsBbrSuperuser;
 
 import jakarta.persistence.EntityManager;
 import java.time.LocalDateTime;
@@ -108,6 +109,40 @@ public class ContestTagServiceImpl implements ContestTagService, SlugTools {
         }
 
         this.contestTagRepository.delete(tag);
+    }
+
+    @Override
+    @IsBbrSuperuser
+    public ContestTagDao updateTag(ContestTagDao tag, String newName) {
+        if (StringUtils.isBlank(newName)) {
+            throw new ValidationException("Tag name must be specified");
+        }
+
+        String normalisedNewName = tag.simplifyContestName(newName);
+
+        // check if another tag with the same name exists (excluding current tag)
+        Optional<ContestTagDao> nameMatches = this.contestTagRepository.fetchByName(normalisedNewName);
+        if (nameMatches.isPresent() && !nameMatches.get().getId().equals(tag.getId())) {
+            throw new ValidationException("Contest Tag with name " + normalisedNewName + " already exists.");
+        }
+
+        // update name and regenerate slug
+        tag.setName(normalisedNewName);
+        String newSlug = slugify(normalisedNewName);
+
+        // check if the new slug conflicts with another tag (excluding current tag)
+        if (!newSlug.equals(tag.getSlug())) {
+            Optional<ContestTagDao> slugMatches = this.contestTagRepository.fetchBySlug(newSlug);
+            if (slugMatches.isPresent() && !slugMatches.get().getId().equals(tag.getId())) {
+                throw new ValidationException("Contest Tag with slug " + newSlug + " already exists.");
+            }
+            tag.setSlug(newSlug);
+        }
+
+        tag.setUpdated(LocalDateTime.now());
+        tag.setUpdatedBy(this.securityService.getCurrentUsername());
+
+        return this.contestTagRepository.saveAndFlush(tag);
     }
 
     @Override

@@ -22,4 +22,6 @@ public interface ContestTagService {
     Optional<ContestTagDao> fetchBySlug(String tagSlug);
 
     void deleteTag(ContestTagDao tag);
+
+    ContestTagDao updateTag(ContestTagDao tag, String newName);
 }

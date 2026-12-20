@@ -95,6 +95,57 @@ class CreateTagWebTests implements LoginMixin {
     }
 
     @Test
+    void testPostTagCreateWithDuplicateNameShowsFriendlyError() {
+        // first create the tag once
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
+
+        CsrfToken csrfToken = csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken.getHeaderName(), csrfToken.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken.getToken());
+
+        MultiValueMap<String, String> map = new LinkedMultiValueMap<>();
+        map.add("name", "Duplicate Create Test Tag");
+        map.add("_csrf", csrfToken.getToken());
+        map.add("_csrf_header", SecurityFilter.CSRF_HEADER_NAME);
+
+        HttpEntity<MultiValueMap<String, String>> request = new HttpEntity<>(map, headers);
+
+        // act - create the tag
+        ResponseEntity<String> firstResponse = this.restTemplate.postForEntity("http://localhost:" + port + "/create/tag", request, String.class);
+        assertEquals(HttpStatus.OK, firstResponse.getStatusCode());
+
+        Optional<ContestTagDao> contestTagAfterFirst = this.contestTagService.fetchBySlug("duplicate-create-test-tag");
+        assertTrue(contestTagAfterFirst.isPresent());
+
+        // now try to create the same tag again - should show a friendly error
+        CsrfToken csrfToken2 = csrfTokenRepository.generateToken(null);
+        headers.add(csrfToken2.getHeaderName(), csrfToken2.getToken());
+        headers.add("Cookie", SecurityFilter.CSRF_HEADER_NAME + "=" + csrfToken2.getToken());
+
+        MultiValueMap<String, String> map2 = new LinkedMultiValueMap<>();
+        map2.add("name", "Duplicate Create Test Tag");
+        map2.add("_csrf", csrfToken2.getToken());
+        map2.add("_csrf_header", SecurityFilter.CSRF_HEADER_NAME);
+
+        HttpEntity<MultiValueMap<String, String>> request2 = new HttpEntity<>(map2, headers);
+
+        // act - try to create duplicate
+        ResponseEntity<String> duplicateResponse = this.restTemplate.postForEntity("http://localhost:" + port + "/create/tag", request2, String.class);
+
+        // assert - should be 200 OK with friendly error, not 400
+        assertEquals(HttpStatus.OK, duplicateResponse.getStatusCode());
+        String body = Objects.requireNonNull(duplicateResponse.getBody());
+        assertTrue(body.contains("Name:"));
+        assertTrue(body.contains("Contest Tag with slug duplicate-create-test-tag already exists."));
+
+        // tag should still exist exactly once
+        Optional<ContestTagDao> contestTagAfterDuplicate = this.contestTagService.fetchBySlug("duplicate-create-test-tag");
+        assertTrue(contestTagAfterDuplicate.isPresent());
+        assertEquals("Duplicate Create Test Tag", contestTagAfterDuplicate.get().getName());
+    }
+
+    @Test
     void testPostTagCreateWithNoNameFailsAsExpected() {
         HttpHeaders headers = new HttpHeaders();
         headers.setContentType(MediaType.MULTIPART_FORM_DATA);

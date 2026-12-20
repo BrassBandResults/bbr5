@@ -85,3 +85,7 @@
 <span th:fragment="editPerformance(Performance)" th:remove="tag">
     <span th:replace="~{buttons/button.html :: button(#{page.buttons.edit}, ${'/profile/performances/' + Performance.id + '/' + Performance.result.id + '/edit'})}"></span>
 </span>
+
+<span th:fragment="editTag(tag)" th:remove="tag">
+    <span th:replace="~{buttons/button.html :: button(#{page.buttons.edit}, ${'/tags/' + tag.slug + '/edit'})}"></span>
+</span>
