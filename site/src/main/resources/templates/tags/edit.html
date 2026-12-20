@@ -12,7 +12,7 @@
           method="post">
         <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
             <ul>
-                <li th:each="err : ${#fields.errors('*')}" th:text="@{#{${err}}}"></li>
+                <li th:each="err : ${#fields.errors('*')}" th:text="${err.startsWith('page.')} ? @{#{${err}}} : ${err}"></li>
             </ul>
         </div>
         <div class="mb-3">
