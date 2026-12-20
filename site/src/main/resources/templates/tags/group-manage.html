@@ -42,7 +42,7 @@
 
         <input type="submit" th:value="#{page.tag-manage.add}" class="btn btn-outline-success"/>
         <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
-        <a th:href="${'/contests/' + Group.slug}" th:text="#{page.buttons.cancel-without-saving}" class="btn btn-light">Cancel without saving</a>
+        <a th:href="${'/contests/' + Group.slug}" th:text="#{page.buttons.done}" class="btn btn-light">Cancel without saving</a>
     </form>
 </div>
 
