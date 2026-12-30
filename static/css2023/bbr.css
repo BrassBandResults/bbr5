@@ -112,7 +112,7 @@ ul.list-lookup {
 }
 
 .advertisement-box {
-    border: 2px solid red;
+    border: 2px solid #C00000;
     padding: 10px;
     margin: 10px 0;
     position: relative;
@@ -126,6 +126,6 @@ ul.list-lookup {
     background-color: white;
     padding: 0 8px;
     font-size: 0.75rem;
-    color: red;
+    color: #C00000;
     font-weight: bold;
 }
