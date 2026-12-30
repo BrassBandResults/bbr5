@@ -110,3 +110,22 @@ ul.list-lookup {
     font-size: 0.8rem;
     color: #6c757d;
 }
+
+.advertisement-box {
+    border: 2px solid #C00000;
+    padding: 10px;
+    margin: 10px 0;
+    position: relative;
+}
+
+.advertisement-label {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: white;
+    padding: 0 8px;
+    font-size: 0.75rem;
+    color: #C00000;
+    font-weight: bold;
+}
