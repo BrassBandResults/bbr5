@@ -15,10 +15,16 @@
             <a class="nav-link active" th:href="${'/contests/' + Contest.slug + '/own-choice'}" th:text="#{page.contest.tab.own-choice(${OwnChoiceResults.size})}">Own Choice Pieces Used</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/wins'}" th:text="#{page.contest.tab.wins}">Wins</a>
+            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/wins'}" th:text="#{page.contest.tab.band-wins}">Band Wins</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/streaks'}" th:text="#{page.contest.tab.streaks}">Streaks</a>
+            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/streaks'}" th:text="#{page.contest.tab.band-streaks}">Band Streaks</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/conductor-wins'}" th:text="#{page.contest.tab.conductor-wins}">Conductor Wins</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" th:href="${'/contests/' + Contest.slug + '/conductor-streaks'}" th:text="#{page.contest.tab.conductor-streaks}">Conductor Streaks</a>
         </li>
     </ul>
     <br/>

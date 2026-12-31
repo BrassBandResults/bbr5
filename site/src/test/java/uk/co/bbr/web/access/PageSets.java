@@ -98,6 +98,12 @@ public abstract class PageSets {
         ContestResultDao result = contestResultService.addResult(yorkshireArea2010, "1", rtb, davidRoberts);
         assertEquals(1, result.getId());
 
+        ContestEventDao yorkshireArea1965 = contestEventService.create(yorkshireArea, LocalDate.of(1965, 3, 1));
+        yorkshireArea1965.setVenue(stGeorges);
+        yorkshireArea1965 = contestEventService.update(yorkshireArea1965);
+        ContestResultDao result1965 = contestResultService.addResult(yorkshireArea1965, "1", rtb, davidRoberts);
+        assertEquals(2, result1965.getId());
+
         performanceService.linkUserPerformance(owner, result);
 
         ContestGroupDao yorkshireGroup = contestGroupService.create("Yorkshire Group");
@@ -214,6 +220,7 @@ public abstract class PageSets {
         List<String> pageList = new ArrayList<>();
         pageList.add("/acc/change-password");
         pageList.add("/add-results");
+        pageList.add("/contests/yorkshire-area/1965-03-01");
         pageList.add("/bands/ALL");
         pageList.add("/bands/MAP");
         pageList.add("/bands/rothwell-temperance/edit");

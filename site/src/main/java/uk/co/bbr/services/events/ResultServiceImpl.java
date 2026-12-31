@@ -5,9 +5,12 @@ import org.springframework.stereotype.Service;
 import uk.co.bbr.services.bands.BandService;
 import uk.co.bbr.services.bands.dao.BandDao;
 import uk.co.bbr.services.contests.dao.ContestDao;
+import uk.co.bbr.services.contests.dto.ContestConductorStreakContainerDto;
+import uk.co.bbr.services.contests.dto.ContestConductorStreakDto;
 import uk.co.bbr.services.contests.dto.ContestStreakContainerDto;
 import uk.co.bbr.services.contests.dto.ContestStreakDto;
 import uk.co.bbr.services.contests.sql.ContestResultSql;
+import uk.co.bbr.services.contests.sql.dto.ContestConductorWinsSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestResultPieceSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestWinsSqlDto;
 import uk.co.bbr.services.events.dao.ContestEventDao;
@@ -24,6 +27,7 @@ import uk.co.bbr.services.events.sql.dto.ResultPieceSqlDto;
 import uk.co.bbr.services.events.types.ContestEventDateResolution;
 import uk.co.bbr.services.events.types.ResultPositionType;
 import uk.co.bbr.services.framework.NotFoundException;
+import uk.co.bbr.services.people.PersonService;
 import uk.co.bbr.services.people.dao.PersonDao;
 import uk.co.bbr.services.pieces.dao.PieceDao;
 import uk.co.bbr.services.regions.dao.RegionDao;
@@ -50,6 +54,7 @@ public class ResultServiceImpl implements ResultService {
     private final ContestResultRepository contestResultRepository;
     private final ContestResultPieceRepository contestResultPieceRepository;
     private final BandService bandService;
+    private final PersonService personService;
     private final SecurityService securityService;
     private final EntityManager entityManager;
 
@@ -205,6 +210,11 @@ public class ResultServiceImpl implements ResultService {
     }
 
     @Override
+    public List<ContestConductorWinsSqlDto> fetchConductorWinsCounts(ContestDao contest) {
+        return ContestResultSql.selectConductorWinsForContest(this.entityManager, contest.getId());
+    }
+
+    @Override
     public Set<PersonDao> fetchBandConductors(BandDao band) {
         Set<PersonDao> conductors = new HashSet<>();
 
@@ -275,6 +285,15 @@ public class ResultServiceImpl implements ResultService {
 
         ContestStreakContainerDto streaks = new ContestStreakContainerDto();
         streaks.populate(streaksBandSlugToYear, this.bandService);
+        return streaks.getStreaks();
+    }
+
+    @Override
+    public List<ContestConductorStreakDto> fetchConductorStreaksForContest(ContestDao contest) {
+        Map<String, List<Integer>> streaksConductorSlugToYear = this.fetchConductorStreakData(contest);
+
+        ContestConductorStreakContainerDto streaks = new ContestConductorStreakContainerDto();
+        streaks.populate(streaksConductorSlugToYear, this.personService);
         return streaks.getStreaks();
     }
 
@@ -458,6 +477,41 @@ public class ResultServiceImpl implements ResultService {
             streaksBandSlugToYear.put(currentBandSlug, existingRecord);
         }
         return streaksBandSlugToYear;
+    }
+
+    private Map<String, List<Integer>> fetchConductorStreakData(ContestDao contest) {
+        Map<String, List<Integer>> streaksConductorSlugToYear = new HashMap<>();
+
+        List<ContestResultDrawPositionSqlDto> wins = ResultFilterSql.selectContestResultsForPosition(this.entityManager, contest.getSlug(), "1");
+        for (ContestResultDrawPositionSqlDto win : wins) {
+            ContestResultDao result = win.getResult();
+            int year = result.getContestEvent().getEventDate().getYear();
+
+            if (result.getConductor() != null && result.getConductor().getSlug() != null) {
+                this.addYearForConductor(streaksConductorSlugToYear, result.getConductor().getSlug(), year);
+            }
+            if (result.getConductorSecond() != null && result.getConductorSecond().getSlug() != null) {
+                this.addYearForConductor(streaksConductorSlugToYear, result.getConductorSecond().getSlug(), year);
+            }
+            if (result.getConductorThird() != null && result.getConductorThird().getSlug() != null) {
+                this.addYearForConductor(streaksConductorSlugToYear, result.getConductorThird().getSlug(), year);
+            }
+        }
+        return streaksConductorSlugToYear;
+    }
+
+    private void addYearForConductor(Map<String, List<Integer>> streaksConductorSlugToYear, String conductorSlug, int year) {
+        if (conductorSlug.equals("unknown")) {
+            return;
+        }
+        List<Integer> existingRecord = streaksConductorSlugToYear.get(conductorSlug);
+        if (existingRecord == null) {
+            existingRecord = new ArrayList<>();
+        }
+        if (!existingRecord.contains(year)) {
+            existingRecord.add(year);
+        }
+        streaksConductorSlugToYear.put(conductorSlug, existingRecord);
     }
 
     @Override

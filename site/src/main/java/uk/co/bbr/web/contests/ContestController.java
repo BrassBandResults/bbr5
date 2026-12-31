@@ -5,7 +5,9 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import uk.co.bbr.services.contests.dto.ContestConductorStreakDto;
 import uk.co.bbr.services.contests.dto.ContestStreakDto;
+import uk.co.bbr.services.contests.sql.dto.ContestConductorWinsSqlDto;
 import uk.co.bbr.services.events.ContestEventService;
 import uk.co.bbr.services.events.ResultService;
 import uk.co.bbr.services.contests.ContestService;
@@ -125,6 +127,54 @@ public class ContestController {
         model.addAttribute("Notes", Tools.markdownToHTML(contest.get().getNotes()));
 
         return "contests/contest-streaks";
+    }
+
+    @IsBbrPro
+    @GetMapping("/contests/{contestSlug:[\\-_a-z\\d]{2,}}/conductor-wins")
+    public String contestConductorWins(Model model, @PathVariable String contestSlug) {
+        Optional<ContestDao> contest = this.contestService.fetchBySlug(contestSlug);
+
+        if (contest.isEmpty()) {
+            throw NotFoundException.contestNotFoundBySlug(contestSlug);
+        }
+
+        List<ContestConductorWinsSqlDto> wins = this.resultService.fetchConductorWinsCounts(contest.get());
+
+        int pastEventsCount = this.contestEventService.fetchCountOfEvents(contest.get());
+        int ownChoicePieceCount = this.resultService.fetchCountOfOwnChoiceForContest(contest.get());
+
+        model.addAttribute("Contest", contest.get());
+        model.addAttribute("Wins", wins);
+        model.addAttribute("PastEventsCount", pastEventsCount);
+        model.addAttribute("OwnChoicePieceCount", ownChoicePieceCount);
+        model.addAttribute("Description", Tools.markdownToHTML(contest.get().getDescription()));
+        model.addAttribute("Notes", Tools.markdownToHTML(contest.get().getNotes()));
+
+        return "contests/contest-conductor-wins";
+    }
+
+    @IsBbrPro
+    @GetMapping("/contests/{contestSlug:[\\-_a-z\\d]{2,}}/conductor-streaks")
+    public String contestConductorStreaks(Model model, @PathVariable String contestSlug) {
+        Optional<ContestDao> contest = this.contestService.fetchBySlug(contestSlug);
+
+        if (contest.isEmpty()) {
+            throw NotFoundException.contestNotFoundBySlug(contestSlug);
+        }
+
+        List<ContestConductorStreakDto> streaks = this.resultService.fetchConductorStreaksForContest(contest.get());
+
+        int pastEventsCount = this.contestEventService.fetchCountOfEvents(contest.get());
+        int ownChoicePieceCount = this.resultService.fetchCountOfOwnChoiceForContest(contest.get());
+
+        model.addAttribute("Contest", contest.get());
+        model.addAttribute("Streaks", streaks);
+        model.addAttribute("PastEventsCount", pastEventsCount);
+        model.addAttribute("OwnChoicePieceCount", ownChoicePieceCount);
+        model.addAttribute("Description", Tools.markdownToHTML(contest.get().getDescription()));
+        model.addAttribute("Notes", Tools.markdownToHTML(contest.get().getNotes()));
+
+        return "contests/contest-conductor-streaks";
     }
 
 

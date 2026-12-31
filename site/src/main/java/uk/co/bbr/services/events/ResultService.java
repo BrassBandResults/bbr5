@@ -2,7 +2,9 @@ package uk.co.bbr.services.events;
 
 import uk.co.bbr.services.bands.dao.BandDao;
 import uk.co.bbr.services.contests.dao.ContestDao;
+import uk.co.bbr.services.contests.dto.ContestConductorStreakDto;
 import uk.co.bbr.services.contests.dto.ContestStreakDto;
+import uk.co.bbr.services.contests.sql.dto.ContestConductorWinsSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestWinsSqlDto;
 import uk.co.bbr.services.events.dao.ContestEventDao;
 import uk.co.bbr.services.events.dao.ContestResultDao;
@@ -34,6 +36,8 @@ public interface ResultService {
 
     List<ContestWinsSqlDto> fetchWinsCounts(ContestDao contest);
 
+    List<ContestConductorWinsSqlDto> fetchConductorWinsCounts(ContestDao contest);
+
     Set<PersonDao> fetchBandConductors(BandDao band);
 
     List<ContestResultDao> fetchResultsForContestAndPosition(ContestDao contestDao, String position);
@@ -43,6 +47,8 @@ public interface ResultService {
     ContestResultDao update(ContestResultDao result);
 
     List<ContestStreakDto> fetchStreaksForContest(ContestDao contest);
+
+    List<ContestConductorStreakDto> fetchConductorStreaksForContest(ContestDao contest);
 
     Optional<ContestResultDao> fetchById(Long resultId);
 

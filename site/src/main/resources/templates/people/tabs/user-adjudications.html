@@ -21,7 +21,7 @@
             <a class="nav-link" th:href="${'/people/' + Person.slug + '/adjudicator'}" th:text="#{page.person.tab.adjudicating(${AdjudicationsCount})}">Adjudicating</a>
         </li>
         <li class="nav-item" th:if="${UserAdjudicationsCount > 0}">
-            <a class="nav-link active" th:href="${'/people/' + Person.slug + '/user-adjudications'}" th:text="#{page.person.tab.user-adjudications(${UserAdjudicationsCount})}">Your Adjudications</a>
+            <a class="nav-link active" th:href="${'/people/' + Person.slug + '/user-adjudications'}" th:text="#{page.person.tab.user-adjudications(${UserAdjudicationsCount})} + ' [pro]'">Your Adjudications [pro]</a>
         </li>
         <li class="nav-item" th:if="${PieceCount > 0}">
             <a class="nav-link" th:href="${'/people/' + Person.slug + '/pieces'}" th:text="#{page.person.tab.compositions(${PieceCount})}">Compositions</a>

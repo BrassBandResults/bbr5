@@ -15,10 +15,10 @@
             <a class="nav-link active" th:href="${'/contests/' + GroupYearEvents.contestGroup.slug + '/' + GroupYearEvents.year}" th:text="#{page.group-year.tab.contests}">Contests</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + GroupYearEvents.contestGroup.slug + '/' + GroupYearEvents.year + '/overall-results'}" th:text="#{page.group-year.tab.overall-results}">Overall Results</a>
+            <a class="nav-link" th:href="${'/contests/' + GroupYearEvents.contestGroup.slug + '/' + GroupYearEvents.year + '/overall-results'}" th:text="#{page.group-year.tab.overall-results} + ' [pro]'">Overall Results [pro]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + GroupYearEvents.contestGroup.slug + '/' + GroupYearEvents.year + '/overall-results-median'}" th:text="#{page.group-year.tab.overall-results-median}">Overall Results</a>
+            <a class="nav-link" th:href="${'/contests/' + GroupYearEvents.contestGroup.slug + '/' + GroupYearEvents.year + '/overall-results-median'}" th:text="#{page.group-year.tab.overall-results-median} + ' [pro]'">Overall Results [pro]</a>
         </li>
     </ul>
     <br/>

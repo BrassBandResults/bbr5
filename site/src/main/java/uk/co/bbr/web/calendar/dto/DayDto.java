@@ -28,6 +28,12 @@ public class DayDto {
     }
 
     public void addEvent(ContestEventDao contestEvent) {
+        for (ContestEventDao event : this.events) {
+            if (event.getId().equals(contestEvent.getId())) {
+                // already added
+                return;
+            }
+        }
         this.events.add(contestEvent);
     }
 
