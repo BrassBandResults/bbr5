@@ -39,9 +39,9 @@
                         <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/regions" th:text="#{menu.bands.regions}">Regions</a>
                         <div class="dropdown-divider"></div>
                         <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/bands/MAP" th:text="#{menu.bands.map}">Band Map</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/bands/COMPARE" th:text="#{manu_bands-compare-bands}">Compare Bands</a>
-                        <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/bands/WINNERS" th:text="#{menu.bands.winning-bands}">Winning Bands</a>
+                        <div class="dropdown-divider" sec:authorize="isAuthenticated()"></div>
+                        <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/bands/COMPARE" sec:authorize="isAuthenticated()" th:text="#{manu_bands-compare-bands} + ' [pro]'">Compare Bands [pro]</a>
+                        <a class="dropdown-item" aria-labelledby="bandsDropdown" href="/bands/WINNERS" sec:authorize="isAuthenticated()" th:text="#{menu.bands.winning-bands} + ' [pro]'">Winning Bands [pro]</a>
                     </div>
                 </div>
 
@@ -63,10 +63,10 @@
                     <a class="nav-item nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="peopleDropdown" aria-haspopup="true" aria-expanded="false" th:text="#{menu.people.title}">People</a>
                     <div class="dropdown-menu">
                         <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people" th:text="#{menu.people.list-people}">List People</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/COMPARE-CONDUCTORS" th:text="#{menu.people.compare-conductors}">Compare Conductors</a>
-                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/WINNERS" th:text="#{menu.people.winning-conductors}">Winning Conductors</a>
-                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/BANDS" th:text="#{menu.people.most-bands-conducted}">Most Bands Conducted</a>
+                        <div class="dropdown-divider" sec:authorize="isAuthenticated()"></div>
+                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/COMPARE-CONDUCTORS" sec:authorize="isAuthenticated()" th:text="#{menu.people.compare-conductors} + ' [pro]'">Compare Conductors [pro]</a>
+                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/WINNERS" sec:authorize="isAuthenticated()" th:text="#{menu.people.winning-conductors} + ' [pro]'">Winning Conductors [pro]</a>
+                        <a class="dropdown-item" aria-labelledby="peopleDropdown" href="/people/BANDS" sec:authorize="isAuthenticated()" th:text="#{menu.people.most-bands-conducted} + ' [pro]'">Most Bands Conducted [pro]</a>
                     </div>
                 </div>
 
@@ -74,10 +74,10 @@
                     <a class="nav-item nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" id="piecesDropdown" aria-haspopup="true" aria-expanded="false" th:text="#{menu.pieces.title}">Pieces</a>
                     <div class="dropdown-menu">
                         <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces" th:text="#{menu.pieces.list-pieces}">List Pieces</a>
-                        <div class="dropdown-divider"></div>
-                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BY-SECTION/championship" th:text="#{menu.pieces.by-section}">By Section</a>
-                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BEST-OWN-CHOICE" th:text="#{menu.pieces.successful}">Successful</a>
-                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/USAGE" sec:authorize="hasRole('BBR_PRO')" th:text="#{menu.pieces.performance-counts}">Performance Counts</a>
+                        <div class="dropdown-divider" sec:authorize="isAuthenticated()"></div>
+                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BY-SECTION/championship" sec:authorize="isAuthenticated()" th:text="#{menu.pieces.by-section} + ' [pro]'">By Section [pro]</a>
+                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/BEST-OWN-CHOICE" sec:authorize="isAuthenticated()" th:text="#{menu.pieces.successful} + ' [pro]'">Successful [pro]</a>
+                        <a class="dropdown-item" aria-labelledby="piecesDropdown" href="/pieces/USAGE" sec:authorize="isAuthenticated()" th:text="#{menu.pieces.performance-counts} + ' [pro]'">Performance Counts [pro]</a>
                     </div>
                 </div>
 

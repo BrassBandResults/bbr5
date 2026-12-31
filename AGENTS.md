@@ -228,6 +228,22 @@ The application requires these environment variables:
 7. **Security**: Role-based access (Public, Pro, Admin, Superuser)
 8. **Testing**: Web integration tests organized by feature area
 
+## Navigation Menu Rules
+
+The top-level navigation menu (defined in `templates/layout.html`) follows these visibility rules based on user roles:
+
+1. **Superuser-only items** (`sec:authorize="hasRole('BBR_SUPERUSER')"`): Only appear when a superuser is logged in. These are administrative features that should not be visible to other users.
+2. **Admin-only items** (`sec:authorize="hasRole('BBR_ADMIN')"`): Only appear when an admin is logged in. These are management features restricted to administrators.
+3. **Pro-only items** (`sec:authorize="isAuthenticated()"` with `[pro]` suffix): Visible to **any logged-in user**, but must include a `[pro]` suffix in the menu title to indicate it's a premium feature. This allows non-pro users to discover pro features and encourages upgrades. The actual access restriction is enforced at the service level.
+4. **Public/Member items** (no `sec:authorize` or `sec:authorize="isAuthenticated()"`): Always visible, including for anonymous/public users.
+
+**Scope**: These rules apply only to data page menu items in the top navigation bar. They do **not** apply to account management links (Sign In, Sign Out, Create Account, Profile), which follow their own visibility logic (anonymous vs authenticated).
+
+**Implementation notes**:
+- Use `sec:authorize` Thymeleaf attributes on menu items in `layout.html`
+- For pro items, append ` [pro]` to the display text in the template (e.g., `th:text="#{menu.pieces.performance-counts} + ' [pro]'"`)
+- The translation key should remain clean (without the suffix) so it can be reused elsewhere
+
 ## Checks
 - Make sure that all database migrations work with both h2 and Azure SQL Server
 - When changing code, add a unit test that matches existing patterns
