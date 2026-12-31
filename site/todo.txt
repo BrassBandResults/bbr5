@@ -1,7 +1,7 @@
 (These aren't in any particular order)
 
 The general approach for levels of user is
-- Public - contest results and simple lists from those results.  Basic data, no interpretation.  Remember that any SQL in these pages will be executed by all bots
+- Public - contest results and simple lists from those results.  Basic data, no interpretation.  Remember that any SQL in these pages will be executed by all bots.  We do now protect pre 1970 contest event pages from crawlers by requiring a free login.
 - Member - same as public, plus ability to add results, and to add comments.  Any SQL in these pages is protected from bots so can be heavier
 - Pro - adds access to interpretation and aggregation of data we hold.
 - Superuser - Someone who can see the feedback list and has the access to edit the data to fix them
@@ -72,9 +72,7 @@ Conductor streaks at contest [PRO]
 there’s something wrong with filtering to tag from groups
 show cancelled flag on homepage for recent events
 Result awards out of comments and into database as items, hopefully totally remove result comment field.
-page showing contests for a given date [PRO]
-- linked to from contest event page
-- links through to calendar to show a full month
+Link contests on specific date page through to calendar for the month
 
 # Pieces
 Piece add context for working out which is which to replace square brackets
