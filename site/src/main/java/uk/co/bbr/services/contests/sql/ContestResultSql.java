@@ -5,6 +5,7 @@ import lombok.experimental.UtilityClass;
 import uk.co.bbr.services.contests.sql.dto.BandResultSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestEventResultSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestResultPieceSqlDto;
+import uk.co.bbr.services.contests.sql.dto.ContestConductorWinsSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestWinsSqlDto;
 import uk.co.bbr.services.contests.sql.dto.EventPieceSqlDto;
 import uk.co.bbr.services.contests.sql.dto.PersonConductingResultSqlDto;
@@ -180,5 +181,43 @@ public class ContestResultSql {
                     """;
     public static List<ContestWinsSqlDto> selectMoreRecentResult(EntityManager entityManager, ContestResultDao result) {
         return SqlExec.execute(entityManager, MORE_RECENT_WINS, result.getContestEvent().getContest().getSlug(), result.getContestEvent().getEventDate(), ContestWinsSqlDto.class);
+    }
+
+    private static final String CONDUCTOR_WINS_FOR_CONTEST_SQL = """
+                    SELECT con.slug, con.combined_name, COUNT(*) as win_count
+                    FROM (
+                        SELECT r.id, r.conductor_id
+                        FROM contest_result r
+                        INNER JOIN contest_event e ON e.id = r.contest_event_id
+                        INNER JOIN contest c ON c.id = e.contest_id
+                        WHERE c.id = ?1
+                          AND r.result_position_type = 'R'
+                          AND r.result_position = 1
+                          AND r.conductor_id IS NOT NULL
+                        UNION
+                        SELECT r.id, r.conductor_two_id
+                        FROM contest_result r
+                        INNER JOIN contest_event e ON e.id = r.contest_event_id
+                        INNER JOIN contest c ON c.id = e.contest_id
+                        WHERE c.id = ?1
+                          AND r.result_position_type = 'R'
+                          AND r.result_position = 1
+                          AND r.conductor_two_id IS NOT NULL
+                        UNION
+                        SELECT r.id, r.conductor_three_id
+                        FROM contest_result r
+                        INNER JOIN contest_event e ON e.id = r.contest_event_id
+                        INNER JOIN contest c ON c.id = e.contest_id
+                        WHERE c.id = ?1
+                          AND r.result_position_type = 'R'
+                          AND r.result_position = 1
+                          AND r.conductor_three_id IS NOT NULL
+                    ) AS wins
+                    INNER JOIN person con ON con.id = wins.conductor_id
+                    GROUP BY con.slug, con.combined_name
+                    ORDER BY win_count DESC""";
+
+    public static List<ContestConductorWinsSqlDto> selectConductorWinsForContest(EntityManager entityManager, Long contestId) {
+        return SqlExec.execute(entityManager, CONDUCTOR_WINS_FOR_CONTEST_SQL, contestId, ContestConductorWinsSqlDto.class);
     }
 }

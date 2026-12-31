@@ -153,7 +153,7 @@ class ContestFilterProWebTests implements LoginMixin {
     void testGetContestWinsPageWorksSuccessfully() {
         String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/wins", String.class);
         assertNotNull(response);
-        assertTrue(response.contains("<title>Yorkshire Area - Contest Wins - Brass Band Results</title>"));
+        assertTrue(response.contains("<title>Yorkshire Area - Contest Band Wins - Brass Band Results</title>"));
         assertTrue(response.contains(">Yorkshire Area<"));
     }
 
@@ -167,13 +167,41 @@ class ContestFilterProWebTests implements LoginMixin {
     void testGetContestStreaksPageWorksSuccessfully() {
         String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/streaks", String.class);
         assertNotNull(response);
-        assertTrue(response.contains("<title>Yorkshire Area - Contest Streaks - Brass Band Results</title>"));
+        assertTrue(response.contains("<title>Yorkshire Area - Contest Band Streaks - Brass Band Results</title>"));
         assertTrue(response.contains(">Yorkshire Area<"));
     }
 
     @Test
     void testGetContestStreaksPageWithInvalidSlugFails() {
         HttpClientErrorException ex = assertThrows(HttpClientErrorException.class, () -> this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/not-a-contest-slug/streaks", String.class));
+        assertEquals(HttpStatus.NOT_FOUND, ex.getStatusCode());
+    }
+
+    @Test
+    void testGetContestConductorWinsPageWorksSuccessfully() {
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/conductor-wins", String.class);
+        assertNotNull(response);
+        assertTrue(response.contains("<title>Yorkshire Area - Contest Conductor Wins - Brass Band Results</title>"));
+        assertTrue(response.contains(">Yorkshire Area<"));
+    }
+
+    @Test
+    void testGetContestConductorWinsPageWithInvalidSlugFails() {
+        HttpClientErrorException ex = assertThrows(HttpClientErrorException.class, () -> this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/not-a-contest-slug/conductor-wins", String.class));
+        assertEquals(HttpStatus.NOT_FOUND, ex.getStatusCode());
+    }
+
+    @Test
+    void testGetContestConductorStreaksPageWorksSuccessfully() {
+        String response = this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/yorkshire-area/conductor-streaks", String.class);
+        assertNotNull(response);
+        assertTrue(response.contains("<title>Yorkshire Area - Contest Conductor Streaks - Brass Band Results</title>"));
+        assertTrue(response.contains(">Yorkshire Area<"));
+    }
+
+    @Test
+    void testGetContestConductorStreaksPageWithInvalidSlugFails() {
+        HttpClientErrorException ex = assertThrows(HttpClientErrorException.class, () -> this.restTemplate.getForObject("http://localhost:" + this.port + "/contests/not-a-contest-slug/conductor-streaks", String.class));
         assertEquals(HttpStatus.NOT_FOUND, ex.getStatusCode());
     }
 
