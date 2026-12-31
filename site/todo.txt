@@ -72,7 +72,6 @@ Conductor streaks at contest [PRO]
 there’s something wrong with filtering to tag from groups
 show cancelled flag on homepage for recent events
 Result awards out of comments and into database as items, hopefully totally remove result comment field.
-Link contests on specific date page through to calendar for the month
 
 # Pieces
 Piece add context for working out which is which to replace square brackets

@@ -15,13 +15,13 @@
             <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/geography'}" th:text="#{page.contest-event.tab.geography}">Geography</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/competitors'}" th:text="#{page.contest-event.tab.competitors}">Competitors</a>
+            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/competitors'}" th:text="#{page.contest-event.tab.competitors} + ' [pro]'">Competitors [pro]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/form-guide-bands'}" th:text="#{page.contest-event.tab.form-guide-bands}">Band Form Guide</a>
+            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/form-guide-bands'}" th:text="#{page.contest-event.tab.form-guide-bands} + ' [pro]'">Band Form Guide [pro]</a>
         </li>
         <li class="nav-item">
-            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/form-guide-conductors'}" th:text="#{page.contest-event.tab.form-guide-conductors}">Conductor Form Guide</a>
+            <a class="nav-link" th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/form-guide-conductors'}" th:text="#{page.contest-event.tab.form-guide-conductors} + ' [pro]'">Conductor Form Guide [pro]</a>
         </li>
     </ul>
     <br/>
