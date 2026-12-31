@@ -7,6 +7,11 @@
 <div layout:fragment="content">
     <h2><span th:text="#{page.contests-on-date.title}" th:remove="tag">Edit Result</span></h2>
 
+    <p th:with="monthYear=${#temporals.format(Date, 'MMMM yyyy')}">
+        <a th:href="@{/calendar/{year}/{month}(year=${Date.year}, month=${Date.monthValue})}"
+           th:text="#{page.contests-on-date.calendar-link(${monthYear})}">See other contests for December 2026</a>
+    </p>
+
     <table class="table table-hover sortable">
         <thead>
         <tr>
