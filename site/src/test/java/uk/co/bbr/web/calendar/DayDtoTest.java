@@ -53,6 +53,28 @@ class DayDtoTest {
         assertEquals(2, dayDto.getEvents().size());
     }
 
+    @Test
+    void testAddEventHandlesNullIdsWithoutException() {
+        ContestEventDao eventWithId = createEvent(1L);
+        ContestEventDao eventWithNullId = createEvent(null);
+
+        dayDto.addEvent(eventWithId);
+        dayDto.addEvent(eventWithNullId);
+
+        assertEquals(2, dayDto.getEvents().size());
+    }
+
+    @Test
+    void testAddEventDeDuplicatesNullIds() {
+        ContestEventDao event1 = createEvent(null);
+        ContestEventDao event2 = createEvent(null);
+
+        dayDto.addEvent(event1);
+        dayDto.addEvent(event2);
+
+        assertEquals(1, dayDto.getEvents().size());
+    }
+
     private ContestEventDao createEvent(Long id) {
         ContestEventDao event = new ContestEventDao();
         event.setId(id);

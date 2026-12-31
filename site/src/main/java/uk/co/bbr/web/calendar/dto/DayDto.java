@@ -8,6 +8,7 @@ import uk.co.bbr.services.groups.dao.ContestGroupDao;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 @Getter
 @Setter
@@ -29,7 +30,7 @@ public class DayDto {
 
     public void addEvent(ContestEventDao contestEvent) {
         for (ContestEventDao event : this.events) {
-            if (event.getId().equals(contestEvent.getId())) {
+            if (Objects.equals(event.getId(), contestEvent.getId())) {
                 // already added
                 return;
             }
@@ -39,7 +40,7 @@ public class DayDto {
 
     public void addGroup(ContestGroupDao contestGroup) {
         for (ContestGroupDao group : this.groups) {
-            if (group.getSlug().equals(contestGroup.getSlug())) {
+            if (Objects.equals(group.getSlug(), contestGroup.getSlug())) {
                 // already added
                 return;
             }
