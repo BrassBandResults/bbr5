@@ -44,6 +44,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 
@@ -417,7 +418,9 @@ public class ResultServiceImpl implements ResultService {
 
             for (ContestEventFormGuideDto eachReturnResult : returnResults)
             {
-                if (eachReturnResult.getResult().getConductor().getSlug().equals(result.getConductor().getSlug())) {
+                String existingSlug = eachReturnResult.getResult().getConductor() != null ? eachReturnResult.getResult().getConductor().getSlug() : null;
+                String currentSlug = result.getConductor() != null ? result.getConductor().getSlug() : null;
+                if (Objects.equals(existingSlug, currentSlug)) {
                     continue results;
                 }
             }
