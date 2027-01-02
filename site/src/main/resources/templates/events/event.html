@@ -124,6 +124,7 @@
                             <span th:if="${ContestEvent.contestType.ownChoice || ContestEvent.contestType.entertainments}">
                                 <span th:replace="~{buttons/edit.html :: editResultPieces(${ContestEvent}, ${result})}"></span>
                             </span>
+                            <span th:replace="~{buttons/edit.html :: editResultAwards(${ContestEvent}, ${result})}"></span>
                         </span>
                     </td>
                 </tr>

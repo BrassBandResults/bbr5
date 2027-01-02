@@ -129,6 +129,10 @@ public class NotFoundException extends RuntimeException {
         return new NotFoundException("Contest Result Piece not found by id");
     }
 
+    public static NotFoundException resultAwardNotFoundById() {
+        return new NotFoundException("Contest Result Award not found by id");
+    }
+
     public static NotFoundException performanceNotFoundByUserAndId(String usercode, Long performanceId) {
         return new NotFoundException("Performance not found for user " + usercode + " with id " + performanceId);
     }

@@ -7,6 +7,8 @@ import uk.co.bbr.services.contests.dto.ContestStreakDto;
 import uk.co.bbr.services.contests.sql.dto.ContestConductorWinsSqlDto;
 import uk.co.bbr.services.contests.sql.dto.ContestWinsSqlDto;
 import uk.co.bbr.services.events.dao.ContestEventDao;
+import uk.co.bbr.services.events.dao.ContestResultAwardDao;
+import uk.co.bbr.services.events.dao.ContestResultAwardTypeDao;
 import uk.co.bbr.services.events.dao.ContestResultDao;
 import uk.co.bbr.services.events.dao.ContestResultPieceDao;
 import uk.co.bbr.services.events.dto.ContestEventFormGuideDto;
@@ -57,6 +59,14 @@ public interface ResultService {
     Optional<ContestResultPieceDao> fetchResultPieceById(ContestResultDao contestResult, Long resultPieceId);
 
     void removePiece(ContestEventDao contestEvent, ContestResultDao contestResult, ContestResultPieceDao contestResultPiece);
+
+    List<ContestResultAwardDao> listResultAwards(ContestResultDao result);
+
+    ContestResultAwardDao addAwardToResult(ContestResultDao contestResult, ContestResultAwardTypeDao awardType, String description);
+
+    Optional<ContestResultAwardDao> fetchResultAwardById(ContestResultDao contestResult, Long resultAwardId);
+
+    void removeAward(ContestEventDao contestEvent, ContestResultDao contestResult, ContestResultAwardDao award);
 
     void delete(ContestResultDao contestResult);
 
