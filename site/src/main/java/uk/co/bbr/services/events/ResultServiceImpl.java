@@ -17,6 +17,9 @@ import uk.co.bbr.services.events.dao.ContestEventDao;
 import uk.co.bbr.services.events.dao.ContestResultDao;
 import uk.co.bbr.services.events.dao.ContestResultPieceDao;
 import uk.co.bbr.services.events.dto.ContestEventFormGuideDto;
+import uk.co.bbr.services.events.dao.ContestResultAwardDao;
+import uk.co.bbr.services.events.dao.ContestResultAwardTypeDao;
+import uk.co.bbr.services.events.repo.ContestResultAwardRepository;
 import uk.co.bbr.services.events.repo.ContestResultPieceRepository;
 import uk.co.bbr.services.events.repo.ContestResultRepository;
 import uk.co.bbr.services.events.sql.EventSql;
@@ -54,6 +57,7 @@ public class ResultServiceImpl implements ResultService {
 
     private final ContestResultRepository contestResultRepository;
     private final ContestResultPieceRepository contestResultPieceRepository;
+    private final ContestResultAwardRepository contestResultAwardRepository;
     private final BandService bandService;
     private final PersonService personService;
     private final SecurityService securityService;
@@ -109,6 +113,16 @@ public class ResultServiceImpl implements ResultService {
             for (ContestResultDao eachResult : returnResults) {
                 if (eachResult.getId().equals(eachResultPiece.getResultId())) {
                     eachResult.getPieces().add(eachResultPiece.asResultPiece());
+                    break;
+                }
+            }
+        }
+
+        List<ContestResultAwardDao> resultsAwards = this.contestResultAwardRepository.fetchForEvent(event.getId());
+        for (ContestResultAwardDao eachAward : resultsAwards) {
+            for (ContestResultDao eachResult : returnResults) {
+                if (eachResult.getId().equals(eachAward.getContestResult().getId())) {
+                    eachResult.getAwards().add(eachAward);
                     break;
                 }
             }
@@ -324,9 +338,49 @@ public class ResultServiceImpl implements ResultService {
     }
 
     @Override
+    public List<ContestResultAwardDao> listResultAwards(ContestResultDao result) {
+        return this.contestResultAwardRepository.fetchForResult(result.getId());
+    }
+
+    @Override
+    @IsBbrMember
+    public ContestResultAwardDao addAwardToResult(ContestResultDao contestResult, ContestResultAwardTypeDao awardType, String description) {
+        ContestResultAwardDao newAward = new ContestResultAwardDao();
+        newAward.setContestResult(contestResult);
+        newAward.setAwardType(awardType);
+        newAward.setDescription(description);
+
+        newAward.setCreated(LocalDateTime.now());
+        newAward.setCreatedBy(this.securityService.getCurrentUsername());
+        newAward.setUpdated(LocalDateTime.now());
+        newAward.setUpdatedBy(this.securityService.getCurrentUsername());
+
+        return this.contestResultAwardRepository.saveAndFlush(newAward);
+    }
+
+    @Override
+    public Optional<ContestResultAwardDao> fetchResultAwardById(ContestResultDao contestResult, Long resultAwardId) {
+        return this.contestResultAwardRepository.fetchForContestAndResultAwardId(contestResult.getId(), resultAwardId);
+    }
+
+    @Override
+    @IsBbrMember
+    public void removeAward(ContestEventDao contestEvent, ContestResultDao contestResult, ContestResultAwardDao award) {
+        Optional<ContestResultAwardDao> matchingAward = this.contestResultAwardRepository.fetchForContestAndResultAwardId(contestResult.getId(), award.getId());
+        if (matchingAward.isEmpty()) {
+            throw NotFoundException.resultAwardNotFoundById();
+        }
+
+        this.contestResultAwardRepository.delete(matchingAward.get());
+    }
+
+    @Override
     public void delete(ContestResultDao contestResult) {
         List<ContestResultPieceDao> contestResultPieces = this.listResultPieces((contestResult));
         this.contestResultPieceRepository.deleteAll(contestResultPieces);
+
+        List<ContestResultAwardDao> contestResultAwards = this.listResultAwards(contestResult);
+        this.contestResultAwardRepository.deleteAll(contestResultAwards);
 
         this.contestResultRepository.delete(contestResult);
     }

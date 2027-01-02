@@ -237,6 +237,7 @@ public abstract class PageSets {
         pageList.add("/contests/YORKSHIRE-GROUP/years");
         pageList.add("/contests/yorkshire-area/2000-03-01/edit-set-tests");
         pageList.add("/contests/yorkshire-area/2000-03-01/result/1/edit-pieces");
+        pageList.add("/contests/yorkshire-area/2000-03-01/result/1/edit-awards");
         pageList.add("/create/band");
         pageList.add("/create/group");
         pageList.add("/create/piece");

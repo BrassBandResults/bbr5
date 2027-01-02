@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" layout:decorate="~{layout}" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.thymeleaf.org">
+<head>
+    <title th:text="@{#{page.edit-result-awards.title} + ' - Brass Band Results'}">Edit Result Awards - Brass Band Results</title>
+</head>
+<body>
+<div layout:fragment="content">
+    <h2>
+        <span th:text="#{page.edit-result-awards.title}">Edit Result Awards</span>
+        <span th:replace="~{links/contest-link.html :: contestLink(${ContestEvent.contest})}"></span>
+    </h2>
+    <h3><a th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl}" th:text="${ContestEvent.eventDateDisplayWithDay}"></a></h3>
+    <h4 th:text="${ContestResult.bandName}"></h4>
+
+    <table class="table table-hover">
+        <tr th:each="resultAward : ${Awards}">
+            <td>
+                <span th:text="${resultAward.awardType.name}">Award Type</span>
+            </td>
+            <td>
+                <span th:text="${resultAward.description}">Description</span>
+            </td>
+            <td>
+                <span th:replace="~{buttons/delete.html :: removeResultAward(${ContestEvent}, ${ContestResult}, ${resultAward})}"></span>
+            </td>
+        </tr>
+    </table>
+
+    <br/>
+    <br/>
+
+    <h4 th:text="#{page.edit-result-awards.add-another}">Add Another Award</h4>
+    <form th:object="${Form}"
+          th:action="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl + '/result/' + ContestResult.id + '/edit-awards'}"
+          method="post">
+        <div class="alert alert-danger" th:if="${#fields.hasErrors('*')}">
+            <ul>
+                <li th:each="err : ${#fields.errors('*')}" th:text="@{#{${err}}}"></li>
+            </ul>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="awardTypeId" th:text="#{page.field-prompt.award-type}">Award Type:</label>
+            <select id="awardTypeId" th:field="*{awardTypeId}" class="form-control">
+                <option value="" th:text="#{page.form.placeholder.select-award-type}">Select Award Type</option>
+                <option th:each="awardType : ${AwardTypes}" th:value="${awardType.id}" th:text="${awardType.name}">Award Type</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="description" th:text="#{page.field-prompt.description}">Description:</label>
+            <input id="description" th:field="*{description}" autocomplete="off" class="form-control" type="text" maxlength="100"/>
+            <small class="form-text" th:text="#{page.edit-result-awards.hint.description}">Optional description</small>
+        </div>
+
+        <input type="submit" th:value="#{page.buttons.add-award}" class="btn btn-outline-success"/>
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <a th:href="${'/contests/' + ContestEvent.contest.slug + '/' + ContestEvent.eventDateForUrl}" th:text="#{page.buttons.done}" class="btn btn-light">Cancel without saving</a>
+    </form>
+</div>
+
+<div layout:fragment="feedback">
+</div>
+
+<div layout:fragment="scriptfooter">
+</div>
+
+</body>
+</html>

@@ -29,7 +29,8 @@ public class ContestResultAwardDao extends AbstractDao implements NameTools {
     @Setter
     private ContestResultAwardTypeDao awardType;
 
-    @Column(name="description", nullable=false)
+    @Column(name="description", nullable=true)
+    @Setter
     private String description;
 
 }

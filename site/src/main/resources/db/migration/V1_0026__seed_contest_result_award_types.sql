@@ -1,0 +1,16 @@
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Percussion', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Soloist', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Basses', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Deportment', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Trombone', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Hymn', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Cornet', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best First Section', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Second Section', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Third Section', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Fourth Section', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Local Band', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Youth Band', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Euphonium', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Instrumentalist', 'owner', 'owner');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Tenor Horn', 'owner', 'owner');
