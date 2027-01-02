@@ -1,0 +1,16 @@
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Percussion', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Soloist', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Basses', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Deportment', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Trombone', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Hymn', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Cornet', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best First Section', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Second Section', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Third Section', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Fourth Section', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Local Band', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Youth Band', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Euphonium', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Instrumentalist', 'system', 'system');
+INSERT INTO contest_result_award_type (name, updated_by, created_by) VALUES ('Best Tenor Horn', 'system', 'system');

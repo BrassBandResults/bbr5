@@ -110,6 +110,10 @@ public class ContestResultDao extends AbstractDao implements NameTools {
 
     @Transient
     @Setter
+    private List<ContestResultAwardDao> awards = new ArrayList<>();
+
+    @Transient
+    @Setter
     private boolean canEdit = false;
 
     @Transient

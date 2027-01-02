@@ -93,6 +93,7 @@
                     <td class="bbr-position">
                         <span th:replace="~{components/results-position.html :: resultsPosition(${result})}">1</span>
                         <span th:replace="~{components/results-position.html :: resultAward(${result})}"></span>
+                        <span th:if="${!result.awards.isEmpty()}" class="award-toggle" th:data-result-id="${result.id}" th:title="#{page.contest-event.special-awards}">+</span>
                         <img th:if="${result.hasNotes}" th:title="${result.notes}" th:src="@{${STATIC_HOST} + '/icons/comment.png'}"/>
                         <span th:if="${result.duplicateBandThisEvent}" class="badge text-bg-danger" th:text="#{page.contest-event.duplicate-band}" th:title="#{page.contest-event.duplicate-band.hint}">Duplicate Band</span>
                     </td>
@@ -126,6 +127,16 @@
                         </span>
                     </td>
                 </tr>
+                <tr th:each="result : ${EventResults}" th:if="${!result.awards.isEmpty()}" class="award-details-row" th:data-result-id="${result.id}" style="display:none;">
+                    <td th:colspan="10" class="award-details">
+                        <ul class="list-unstyled mb-0 ps-3">
+                            <li th:each="award : ${result.awards}">
+                                <strong th:text="${award.awardType.name}">Award Type</strong>
+                                <span th:if="${award.description != null && !award.description.isEmpty()}" th:text="' - ' + ${award.description}"> - Description</span>
+                            </li>
+                        </ul>
+                    </td>
+                </tr>
             </tbody>
         </table>
 
@@ -157,6 +168,26 @@
 
         <p th:utext="${Notes}">Notes</p>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.award-toggle').forEach(function(toggle) {
+                toggle.addEventListener('click', function() {
+                    var resultId = this.getAttribute('data-result-id');
+                    var detailsRow = document.querySelector('.award-details-row[data-result-id="' + resultId + '"]');
+                    if (detailsRow) {
+                        if (detailsRow.style.display === 'none') {
+                            detailsRow.style.display = '';
+                            this.textContent = '-';
+                        } else {
+                            detailsRow.style.display = 'none';
+                            this.textContent = '+';
+                        }
+                    }
+                });
+            });
+        });
+    </script>
 </div>
 </body>
 </html>

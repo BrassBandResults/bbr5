@@ -17,6 +17,8 @@ import uk.co.bbr.services.events.dao.ContestEventDao;
 import uk.co.bbr.services.events.dao.ContestResultDao;
 import uk.co.bbr.services.events.dao.ContestResultPieceDao;
 import uk.co.bbr.services.events.dto.ContestEventFormGuideDto;
+import uk.co.bbr.services.events.dao.ContestResultAwardDao;
+import uk.co.bbr.services.events.repo.ContestResultAwardRepository;
 import uk.co.bbr.services.events.repo.ContestResultPieceRepository;
 import uk.co.bbr.services.events.repo.ContestResultRepository;
 import uk.co.bbr.services.events.sql.EventSql;
@@ -54,6 +56,7 @@ public class ResultServiceImpl implements ResultService {
 
     private final ContestResultRepository contestResultRepository;
     private final ContestResultPieceRepository contestResultPieceRepository;
+    private final ContestResultAwardRepository contestResultAwardRepository;
     private final BandService bandService;
     private final PersonService personService;
     private final SecurityService securityService;
@@ -109,6 +112,16 @@ public class ResultServiceImpl implements ResultService {
             for (ContestResultDao eachResult : returnResults) {
                 if (eachResult.getId().equals(eachResultPiece.getResultId())) {
                     eachResult.getPieces().add(eachResultPiece.asResultPiece());
+                    break;
+                }
+            }
+        }
+
+        List<ContestResultAwardDao> resultsAwards = this.contestResultAwardRepository.fetchForEvent(event.getId());
+        for (ContestResultAwardDao eachAward : resultsAwards) {
+            for (ContestResultDao eachResult : returnResults) {
+                if (eachResult.getId().equals(eachAward.getContestResult().getId())) {
+                    eachResult.getAwards().add(eachAward);
                     break;
                 }
             }
