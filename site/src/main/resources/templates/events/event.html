@@ -95,7 +95,7 @@
                             <span th:replace="~{components/results-position.html :: resultsPosition(${result})}">1</span>
                             <span th:replace="~{components/results-position.html :: resultAward(${result})}"></span>
                             <img th:if="${!result.awards.isEmpty()}" class="award-toggle" th:src="@{${STATIC_HOST} + '/icons/shield.png'}" th:data-result-id="${result.id}" th:title="#{page.contest-event.special-awards}" style="cursor:pointer; width:16px; height:16px;"/>
-                            <img th:if="${result.hasNotes}" th:title="${result.notes}" th:src="@{${STATIC_HOST} + '/icons/comment.png'}"/>
+                            <img th:if="${result.hasNotes}" class="notes-toggle" th:src="@{${STATIC_HOST} + '/icons/comment.png'}" th:data-result-id="${result.id}" th:title="#{page.contest-event.notes}" style="cursor:pointer; width:16px; height:16px;"/>
                             <span th:if="${result.duplicateBandThisEvent}" class="badge text-bg-danger" th:text="#{page.contest-event.duplicate-band}" th:title="#{page.contest-event.duplicate-band.hint}">Duplicate Band</span>
                         </td>
                         <td class="bbr-band">
@@ -127,6 +127,11 @@
                                 </span>
                                 <span th:replace="~{buttons/edit.html :: editResultAwards(${ContestEvent}, ${result})}"></span>
                             </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${result.hasNotes}" class="notes-details-row" th:classappend="${result.cssClass}" th:data-result-id="${result.id}" style="display:none;">
+                        <td th:colspan="10" class="notes-details">
+                            <p th:text="${result.notes}" style="margin:0;">Notes</p>
                         </td>
                     </tr>
                     <tr th:if="${!result.awards.isEmpty()}" class="award-details-row" th:classappend="${result.cssClass}" th:data-result-id="${result.id}" style="display:none;">
@@ -178,6 +183,21 @@
                 toggle.addEventListener('click', function() {
                     var resultId = this.getAttribute('data-result-id');
                     var detailsRow = document.querySelector('.award-details-row[data-result-id="' + resultId + '"]');
+                    if (detailsRow) {
+                        if (detailsRow.style.display === 'none') {
+                            detailsRow.style.display = '';
+                            this.style.opacity = '0.5';
+                        } else {
+                            detailsRow.style.display = 'none';
+                            this.style.opacity = '1';
+                        }
+                    }
+                });
+            });
+            document.querySelectorAll('.notes-toggle').forEach(function(toggle) {
+                toggle.addEventListener('click', function() {
+                    var resultId = this.getAttribute('data-result-id');
+                    var detailsRow = document.querySelector('.notes-details-row[data-result-id="' + resultId + '"]');
                     if (detailsRow) {
                         if (detailsRow.style.display === 'none') {
                             detailsRow.style.display = '';
