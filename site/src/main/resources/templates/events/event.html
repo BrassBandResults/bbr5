@@ -89,55 +89,57 @@
                 </tr>
             </thead>
             <tbody class="align-middle">
-                <tr th:each="result : ${EventResults}" th:class="${result.cssClass}">
-                    <td class="bbr-position">
-                        <span th:replace="~{components/results-position.html :: resultsPosition(${result})}">1</span>
-                        <span th:replace="~{components/results-position.html :: resultAward(${result})}"></span>
-                        <span th:if="${!result.awards.isEmpty()}" class="award-toggle" th:data-result-id="${result.id}" th:title="#{page.contest-event.special-awards}">+</span>
-                        <img th:if="${result.hasNotes}" th:title="${result.notes}" th:src="@{${STATIC_HOST} + '/icons/comment.png'}"/>
-                        <span th:if="${result.duplicateBandThisEvent}" class="badge text-bg-danger" th:text="#{page.contest-event.duplicate-band}" th:title="#{page.contest-event.duplicate-band.hint}">Duplicate Band</span>
-                    </td>
-                    <td class="bbr-band">
-                        <span th:replace="~{links/band-link.html :: bandLinkWithOverride(${result})}"></span>
-                    </td>
-                    <td class="bbr-conductor"><span th:replace="~{links/person-link.html :: conductorsLink(${result})}">Bob Childs</span></td>
-                    <td class="bbr-piece" th:if="${ShowMusic}">
-                        <span th:replace="~{links/piece-link.html :: resultPieces(${result})}">Piece</span>
-                    </td>
-                    <td class="bbr-draw" th:if="${ShowDraw1}">
-                        <span th:if="${result.draw != 0}">
-                          <span th:replace="~{links/contest-link.html :: contestLinkDraw(${ContestEvent.contest}, ${result.draw})}"></span>
-                        </span>
-                    </td>
-                    <td class="bbr-draw" th:if="${ShowDraw2}" th:text="${result.drawSecond}"></td>
-                    <td class="bbr-draw" th:if="${ShowDraw3}" th:text="${result.drawThird}"></td>
-                    <td class="bbr-draw" th:if="${ShowPoints1}" th:text="${result.pointsFirst}"></td>
-                    <td class="bbr-draw" th:if="${ShowPoints2}" th:text="${result.pointsSecond}"></td>
-                    <td class="bbr-draw" th:if="${ShowPoints3}" th:text="${result.pointsThird}"></td>
-                    <td class="bbr-draw" th:if="${ShowPoints4}" th:text="${result.pointsFourth}"></td>
-                    <td class="bbr-draw" th:if="${ShowPoints5}" th:text="${result.pointsFifth}"></td>
-                    <td class="bbr-draw" th:if="${ShowPointsPenalty}" th:text="${result.pointsPenalty}"></td>
-                    <td class="bbr-draw" th:if="${ShowPointsTotal}" th:text="${result.pointsTotal}"></td>
-                    <td th:if="${ContestEvent.canEdit && !ContestEvent.complete}">
-                        <span th:if="${result.canEdit}">
-                            <span th:replace="~{buttons/edit.html :: editResult(${ContestEvent}, ${result})}"></span>
-                            <span th:if="${ContestEvent.contestType.ownChoice || ContestEvent.contestType.entertainments}">
-                                <span th:replace="~{buttons/edit.html :: editResultPieces(${ContestEvent}, ${result})}"></span>
+                <th:block th:each="result : ${EventResults}">
+                    <tr th:class="${result.cssClass}">
+                        <td class="bbr-position">
+                            <span th:replace="~{components/results-position.html :: resultsPosition(${result})}">1</span>
+                            <span th:replace="~{components/results-position.html :: resultAward(${result})}"></span>
+                            <span th:if="${!result.awards.isEmpty()}" class="award-toggle" th:data-result-id="${result.id}" th:title="#{page.contest-event.special-awards}">+</span>
+                            <img th:if="${result.hasNotes}" th:title="${result.notes}" th:src="@{${STATIC_HOST} + '/icons/comment.png'}"/>
+                            <span th:if="${result.duplicateBandThisEvent}" class="badge text-bg-danger" th:text="#{page.contest-event.duplicate-band}" th:title="#{page.contest-event.duplicate-band.hint}">Duplicate Band</span>
+                        </td>
+                        <td class="bbr-band">
+                            <span th:replace="~{links/band-link.html :: bandLinkWithOverride(${result})}"></span>
+                        </td>
+                        <td class="bbr-conductor"><span th:replace="~{links/person-link.html :: conductorsLink(${result})}">Bob Childs</span></td>
+                        <td class="bbr-piece" th:if="${ShowMusic}">
+                            <span th:replace="~{links/piece-link.html :: resultPieces(${result})}">Piece</span>
+                        </td>
+                        <td class="bbr-draw" th:if="${ShowDraw1}">
+                            <span th:if="${result.draw != 0}">
+                              <span th:replace="~{links/contest-link.html :: contestLinkDraw(${ContestEvent.contest}, ${result.draw})}"></span>
                             </span>
-                            <span th:replace="~{buttons/edit.html :: editResultAwards(${ContestEvent}, ${result})}"></span>
-                        </span>
-                    </td>
-                </tr>
-                <tr th:each="result : ${EventResults}" th:if="${!result.awards.isEmpty()}" class="award-details-row" th:data-result-id="${result.id}" style="display:none;">
-                    <td th:colspan="10" class="award-details">
-                        <ul class="list-unstyled mb-0 ps-3">
-                            <li th:each="award : ${result.awards}">
-                                <strong th:text="${award.awardType.name}">Award Type</strong>
-                                <span th:if="${award.description != null && !award.description.isEmpty()}" th:text="' - ' + ${award.description}"> - Description</span>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
+                        </td>
+                        <td class="bbr-draw" th:if="${ShowDraw2}" th:text="${result.drawSecond}"></td>
+                        <td class="bbr-draw" th:if="${ShowDraw3}" th:text="${result.drawThird}"></td>
+                        <td class="bbr-draw" th:if="${ShowPoints1}" th:text="${result.pointsFirst}"></td>
+                        <td class="bbr-draw" th:if="${ShowPoints2}" th:text="${result.pointsSecond}"></td>
+                        <td class="bbr-draw" th:if="${ShowPoints3}" th:text="${result.pointsThird}"></td>
+                        <td class="bbr-draw" th:if="${ShowPoints4}" th:text="${result.pointsFourth}"></td>
+                        <td class="bbr-draw" th:if="${ShowPoints5}" th:text="${result.pointsFifth}"></td>
+                        <td class="bbr-draw" th:if="${ShowPointsPenalty}" th:text="${result.pointsPenalty}"></td>
+                        <td class="bbr-draw" th:if="${ShowPointsTotal}" th:text="${result.pointsTotal}"></td>
+                        <td th:if="${ContestEvent.canEdit && !ContestEvent.complete}">
+                            <span th:if="${result.canEdit}">
+                                <span th:replace="~{buttons/edit.html :: editResult(${ContestEvent}, ${result})}"></span>
+                                <span th:if="${ContestEvent.contestType.ownChoice || ContestEvent.contestType.entertainments}">
+                                    <span th:replace="~{buttons/edit.html :: editResultPieces(${ContestEvent}, ${result})}"></span>
+                                </span>
+                                <span th:replace="~{buttons/edit.html :: editResultAwards(${ContestEvent}, ${result})}"></span>
+                            </span>
+                        </td>
+                    </tr>
+                    <tr th:if="${!result.awards.isEmpty()}" class="award-details-row" th:data-result-id="${result.id}" style="display:none;">
+                        <td th:colspan="10" class="award-details">
+                            <ul class="list-unstyled mb-0 ps-3">
+                                <li th:each="award : ${result.awards}">
+                                    <strong th:text="${award.awardType.name}">Award Type</strong>
+                                    <span th:if="${award.description != null && !award.description.isEmpty()}" th:text="' - ' + ${award.description}"> - Description</span>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                </th:block>
             </tbody>
         </table>
 
